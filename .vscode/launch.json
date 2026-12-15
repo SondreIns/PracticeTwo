@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "PracticeTwo (DesktopGL)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopGL/PracticeTwo.DesktopGL.csproj",
+            "preLaunchTask": "Build: DesktopGL"
+        }
+    ]
+}
