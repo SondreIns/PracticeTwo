@@ -67,6 +67,8 @@ public class Builder : ContentBuilder
         //        Scale = 100.0f
         //    }
         // );
+        content.Include("Art/tilemap_packed.png");
+        content.Include("Fonts/Robo.spritefont");
 
         return content;
     }
