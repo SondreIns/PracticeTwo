@@ -13,6 +13,8 @@ public class Game1 : Game
     private Texture2D _testTex;
     private Sprite _testSprite;
 
+    private Matrix _transform;
+
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -47,6 +49,7 @@ public class Game1 : Game
             Exit();
 
         _testSprite.Update(gameTime);
+        CalculateCamTransform();
 
         base.Update(gameTime);
     }
@@ -56,9 +59,17 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         // TODO: Add your drawing code here
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
+        _spriteBatch.Draw(_testTex, Vector2.Zero, new Rectangle(16, 16, 16, 16), Color.White);
         _testSprite.Draw(_spriteBatch);
         _spriteBatch.End();
         base.Draw(gameTime);
+    }
+
+    private void CalculateCamTransform()
+    {
+        float dx = (_graphics.PreferredBackBufferWidth * 0.5f) - _testSprite.Position.X;
+        float dy = (_graphics.PreferredBackBufferHeight * 0.5f) - _testSprite.Position.Y;
+        _transform = Matrix.CreateTranslation(dx, dy, 0);
     }
 }
