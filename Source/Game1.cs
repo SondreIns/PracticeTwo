@@ -35,7 +35,7 @@ public class Game1 : Game
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
         _testTex = Content.Load<Texture2D>("Art/tilemap_packed");
-        _testSprite = new Sprite(_testTex, 16, new Vector2(11 * 16, 6 * 16));
+        _testSprite = new Sprite(_testTex, 16, new Vector2(11, 7));
         
     }
 
