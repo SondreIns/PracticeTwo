@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using PracticeTwo.Graphics;
 
 namespace PracticeTwo;
 
@@ -8,6 +9,9 @@ public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
+
+    private Texture2D _testTex;
+    private Sprite _testSprite;
 
     public Game1()
     {
@@ -30,7 +34,9 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-        // TODO: use this.Content to load your game content here
+        _testTex = Content.Load<Texture2D>("Art/tilemap_packed");
+        _testSprite = new Sprite(_testTex, 16, new Vector2(11 * 16, 6 * 16));
+        
     }
 
     protected override void Update(GameTime gameTime)
@@ -50,7 +56,9 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         // TODO: Add your drawing code here
-
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _testSprite.Draw(_spriteBatch);
+        _spriteBatch.End();
         base.Draw(gameTime);
     }
 }

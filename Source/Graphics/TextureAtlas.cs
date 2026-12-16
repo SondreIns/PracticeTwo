@@ -10,10 +10,12 @@ public class TextureAtlas
 
     public int Width => _texture.Width;
     public int Height => _texture.Height;
+    public int TileNum => (Width / _tileSize) * (Height / _tileSize);
 
     public TextureAtlas(Texture2D texture, int tileSize)
     {
         _texture = texture;
         _tileSize = tileSize;
     }
+
 }
