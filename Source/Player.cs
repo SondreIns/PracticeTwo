@@ -8,20 +8,21 @@ namespace PracticeTwo;
 
 public class Player
 {
-    private const float MOVEMENT_SPEED = 300;
+    private const float MOVEMENT_SPEED = 200;
     private Sprite _sprite;
+    private Vector2 _position;
 
-    public Vector2 Position { get; private set;  }
+    public Vector2 Position => _position * GameConstants.SCALE;
 
     public Player(Sprite sprite)
     {
         _sprite = sprite;
-        Position = new Vector2(4, 4) * GameConstants.TILE_SIZE * GameConstants.SCALE;
+        _position = new Vector2(4, 4) * GameConstants.TILE_SIZE;
     }
 
     public void Update(GameTime gameTime)
     {
-        Position += Direction() * MOVEMENT_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _position += Direction() * MOVEMENT_SPEED * (float)gameTime.ElapsedGameTime.TotalSeconds;
     }
 
     public void Draw(SpriteBatch spriteBatch)

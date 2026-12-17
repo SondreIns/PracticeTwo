@@ -12,7 +12,8 @@ public class Sprite
 
     public Vector2 Origin { get; private set; }
     public Rectangle Region { get; private set; }
-    public Vector2 Position { get; set; }
+    private Vector2 _position;
+    public Vector2 Position => _position * GameConstants.SCALE;
 
     public Sprite(Texture2D sprite, int size, Vector2 origin)
     {
