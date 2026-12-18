@@ -42,6 +42,9 @@ public class Game1 : Game
         _player = new Player(playerSprite);
 
         _wallTest = new Sprite(_testTex, 16, Vector2.Zero);
+
+        GridManager.WalkableTile = new Sprite(_testTex, 16, Vector2.Zero);
+        GridManager.ObstacleTile = new Sprite(_testTex, 16, new Vector2(2, 2));
         
     }
 

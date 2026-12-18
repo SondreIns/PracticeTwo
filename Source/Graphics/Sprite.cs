@@ -15,6 +15,8 @@ public class Sprite
     private Vector2 _position;
     public Vector2 Position => _position * GameConstants.SCALE;
 
+    public bool Walkable { get; set; } = true;
+
     public Sprite(Texture2D sprite, int size, Vector2 origin)
     {
         _sprite = sprite;
