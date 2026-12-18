@@ -36,12 +36,12 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        _testTex = Content.Load<Texture2D>("Art/tilemap_packed");
+        _testTex = Content.Load<Texture2D>("Art/prototype-template");
 
-        Sprite playerSprite = new Sprite(_testTex, 16, new Vector2(11, 7));
+        Sprite playerSprite = new Sprite(_testTex, 32, new Vector2(0, 6));
         _player = new Player(playerSprite);
 
-        _wallTest = new Sprite(_testTex, 16, Vector2.Zero);
+        _wallTest = new Sprite(_testTex, 32, Vector2.Zero);
 
         GridManager.GenerateGrid();
         GridManager.SetupTiles(_testTex);

@@ -69,6 +69,7 @@ public class Builder : ContentBuilder
         // );
         content.Include("Art/tilemap_packed.png");
         content.Include("Fonts/Robo.spritefont");
+        content.Include("Art/prototype-template.png");
 
         return content;
     }

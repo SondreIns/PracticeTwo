@@ -38,13 +38,13 @@ public static class GridManager
             {
                 if(c.Equals('1'))
                 {
-                    Sprite tile = new Sprite(texture, 16, new Vector2(2,2));
+                    Sprite tile = new Sprite(texture, 32, Vector2.Zero);
                     tile.SetTilePosition(Grid[i]);
                     tiles.Add(tile);
                 }
                 else
                 {
-                    Sprite tile = new Sprite(texture, 16, Vector2.Zero);
+                    Sprite tile = new Sprite(texture, 32, new Vector2(1, 2));
                     tile.SetTilePosition(Grid[i]);
                     tiles.Add(tile);
                 }

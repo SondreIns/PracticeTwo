@@ -13,7 +13,7 @@ public class Sprite
     public Vector2 Origin { get; private set; }
     public Rectangle Region { get; private set; }
     private Vector2 _position;
-    public Vector2 Position => _position * GameConstants.SCALE * GameConstants.TILE_SIZE;
+    public Vector2 Position => _position * GameConstants.TILE_SIZE;
 
     public bool Walkable { get; set; } = true;
 
@@ -30,11 +30,11 @@ public class Sprite
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position)
     {
-        spriteBatch.Draw(_sprite, position, Region, Color.White, 0.0f, Vector2.Zero, GameConstants.SCALE, SpriteEffects.None, 0);
+        spriteBatch.Draw(_sprite, position, Region, Color.White, 0.0f, Vector2.Zero, 1.0f, SpriteEffects.None, 0);
     }
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_sprite, Position, Region, Color.White, 0.0f, Vector2.Zero, GameConstants.SCALE, SpriteEffects.None, 0);
+        spriteBatch.Draw(_sprite, Position, Region, Color.White, 0.0f, Vector2.Zero, 1.0f, SpriteEffects.None, 0);
     }
 }
