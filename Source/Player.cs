@@ -8,16 +8,16 @@ namespace PracticeTwo;
 
 public class Player
 {
-    private const float MOVEMENT_SPEED = 200;
+    private const float MOVEMENT_SPEED = 20;
     private Sprite _sprite;
     private Vector2 _position;
 
-    public Vector2 Position => _position * GameConstants.SCALE;
+    public Vector2 Position => _position * GameConstants.SCALE * GameConstants.TILE_SIZE;
 
     public Player(Sprite sprite)
     {
         _sprite = sprite;
-        _position = new Vector2(4, 4) * GameConstants.TILE_SIZE;
+        _position = new Vector2(4, 4);
     }
 
     public void Update(GameTime gameTime)

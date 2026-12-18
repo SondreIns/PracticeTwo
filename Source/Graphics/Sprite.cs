@@ -13,7 +13,7 @@ public class Sprite
     public Vector2 Origin { get; private set; }
     public Rectangle Region { get; private set; }
     private Vector2 _position;
-    public Vector2 Position => _position * GameConstants.SCALE;
+    public Vector2 Position => _position * GameConstants.SCALE * GameConstants.TILE_SIZE;
 
     public bool Walkable { get; set; } = true;
 
@@ -25,6 +25,8 @@ public class Sprite
         Origin = origin * GameConstants.TILE_SIZE;
         Region = new Rectangle((int)Origin.X, (int)Origin.Y, _size, _size);
     }
+
+    public void SetTilePosition(Vector2 position) => _position = position;
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position)
     {

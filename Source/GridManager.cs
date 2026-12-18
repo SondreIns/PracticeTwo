@@ -10,9 +10,6 @@ public static class GridManager
     public static Vector2[] Grid { get; private set; }
     public static Sprite[] Tiles { get; private set; }
 
-    public static Sprite WalkableTile { get; set; }
-    public static Sprite ObstacleTile { get; set; }
-
     public static string[] TestGrid { get; } = ["11111111", "10000001", "10000001", "10000001", "10000001", "10000001", "10000001","11111111"];
 
     public static void GenerateGrid()
@@ -31,7 +28,7 @@ public static class GridManager
         Grid = result.ToArray();
     }
 
-    public static void SetupTiles()
+    public static void SetupTiles(Texture2D texture)
     {
         int i = 0;
         List<Sprite> tiles = new();
@@ -41,18 +38,17 @@ public static class GridManager
             {
                 if(c.Equals('1'))
                 {
-                    Sprite tile = ObstacleTile;
-                    Grid[i] = tile.Position;
+                    Sprite tile = new Sprite(texture, 16, new Vector2(2,2));
+                    tile.SetTilePosition(Grid[i]);
                     tiles.Add(tile);
                 }
                 else
                 {
-                    Sprite tile = WalkableTile;
-                    Grid[i] = tile.Position;
+                    Sprite tile = new Sprite(texture, 16, Vector2.Zero);
+                    tile.SetTilePosition(Grid[i]);
                     tiles.Add(tile);
                 }
-
-
+                i++;
             }
         }
 

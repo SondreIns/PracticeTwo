@@ -43,8 +43,8 @@ public class Game1 : Game
 
         _wallTest = new Sprite(_testTex, 16, Vector2.Zero);
 
-        GridManager.WalkableTile = new Sprite(_testTex, 16, Vector2.Zero);
-        GridManager.ObstacleTile = new Sprite(_testTex, 16, new Vector2(2, 2));
+        GridManager.GenerateGrid();
+        GridManager.SetupTiles(_testTex);
         
     }
 
@@ -69,6 +69,7 @@ public class Game1 : Game
         // TODO: Add your drawing code here
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
         _wallTest.Draw(_spriteBatch);
+        GridManager.Draw(_spriteBatch);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
         base.Draw(gameTime);
