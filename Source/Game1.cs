@@ -1,15 +1,19 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 
 namespace PracticeTwo;
 
 public class Game1 : Game
 {
+    public TextureAtlas Atlas { get; private set; }
+
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private Texture2D _texture;
+    private Sprite _test;
     private Matrix _transform;
 
     public Game1()
@@ -33,6 +37,8 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _texture = Content.Load<Texture2D>("Art/prototype-template");
+        Atlas = new TextureAtlas(_texture, GameConstants.TILE_SIZE);
+        _test = Atlas.GetTile("DarkRed");
     }
 
     protected override void Update(GameTime gameTime)
@@ -52,7 +58,8 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _test.Draw(_spriteBatch, Vector2.One);
         _spriteBatch.End();
         base.Draw(gameTime);
     }

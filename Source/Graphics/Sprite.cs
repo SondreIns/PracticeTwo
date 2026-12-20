@@ -10,6 +10,12 @@ public class Sprite
     private readonly Texture2D _sprite;
     private readonly Rectangle _sourceRectangle;
 
+    public Sprite(Texture2D texture)
+    {
+        _sprite = texture;
+        _sourceRectangle = new Rectangle(0, 0, GameConstants.TILE_SIZE, GameConstants.TILE_SIZE);
+    }
+
     public Sprite(Texture2D texture, Rectangle sourceRectangle)
     {
         _sprite = texture;
@@ -18,7 +24,7 @@ public class Sprite
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position)
     {
-        spriteBatch.Draw(_sprite, position, _sourceRectangle, Color.White);
+        spriteBatch.Draw(_sprite, position * GameConstants.TILE_SIZE, _sourceRectangle, Color.White);
     }
 
 }

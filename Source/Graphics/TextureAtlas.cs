@@ -25,10 +25,12 @@ public class TextureAtlas
 
     public Sprite GetTile(string tile)
     {
-        int x = (int)_regionMapping[tile].X;
-        int y = (int)_regionMapping[tile].Y;
-        
-        return new Sprite(_texture, new Rectangle(x, y, GameConstants.TILE_SIZE, GameConstants.TILE_SIZE));
+        if(!_regionMapping.ContainsKey(tile)) return new Sprite(_texture);
+
+        int x = (int)_regionMapping[tile].X * _tileSize;
+        int y = (int)_regionMapping[tile].Y * _tileSize;
+
+        return new Sprite(_texture, new Rectangle(x, y, _tileSize, _tileSize));
     }
 
     private Dictionary<string, Vector2> SetupRegionMapping()
@@ -37,21 +39,21 @@ public class TextureAtlas
         return new Dictionary<string, Vector2>
         {
             {"Black", Vector2.Zero},
-            {"DarkGrey", new Vector2(0, 1)},
-            {"LightGrey", new Vector2(0, 2)},
-            {"White", new Vector2(0, 3)},
-            {"DarkRed", new Vector2(0, 4)},
-            {"LightRed", new Vector2(0, 5)},
-            {"DarkGreen", new Vector2(0, 6)},
-            {"Cyan", new Vector2(0, 7)},
-            {"DarkYellow", new Vector2(1, 0)},
+            {"DarkGrey", new Vector2(1, 0)},
+            {"LightGrey", new Vector2(2, 0)},
+            {"White", new Vector2(3, 0)},
+            {"DarkRed", new Vector2(4, 0)},
+            {"LightRed", new Vector2(5, 0)},
+            {"DarkGreen", new Vector2(6, 0)},
+            {"Cyan", new Vector2(7, 0)},
+            {"DarkYellow", new Vector2(0, 1)},
             {"LightYellow", new Vector2(1, 1)},
-            {"Green", new Vector2(1, 2)},
-            {"Purple", new Vector2(1, 3)},
-            {"Brown", new Vector2(1, 4)},
-            {"Yellow", new Vector2(1, 5)},
-            {"TransparentOne", new Vector2(1, 6)},
-            {"TransparentTwo", new Vector2(1, 7)},
+            {"Green", new Vector2(2, 1)},
+            {"Purple", new Vector2(3, 1)},
+            {"Brown", new Vector2(4, 1)},
+            {"Yellow", new Vector2(5, 1)},
+            {"TransparentOne", new Vector2(6, 1)},
+            {"TransparentTwo", new Vector2(7, 1)},
             
         };   
     }
