@@ -9,11 +9,7 @@ public class Game1 : Game
 {
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
-
-    private Texture2D _testTex;
-    private Player _player;
-    private Sprite _wallTest;
-
+    private Texture2D _texture;
     private Matrix _transform;
 
     public Game1()
@@ -36,16 +32,7 @@ public class Game1 : Game
     protected override void LoadContent()
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        _testTex = Content.Load<Texture2D>("Art/prototype-template");
-
-        Sprite playerSprite = new Sprite(_testTex, 32, new Vector2(0, 6));
-        _player = new Player(playerSprite);
-
-        _wallTest = new Sprite(_testTex, 32, Vector2.Zero);
-
-        GridManager.GenerateGrid();
-        GridManager.SetupTiles(_testTex);
-        
+        _texture = Content.Load<Texture2D>("Art/prototype-template");
     }
 
     protected override void Update(GameTime gameTime)
@@ -55,7 +42,6 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
-        _player.Update(gameTime);
         CalculateCamTransform();
 
 
@@ -66,19 +52,15 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        // TODO: Add your drawing code here
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
-        _wallTest.Draw(_spriteBatch);
-        GridManager.Draw(_spriteBatch);
-        _player.Draw(_spriteBatch);
         _spriteBatch.End();
         base.Draw(gameTime);
     }
 
     private void CalculateCamTransform()
     {
-        float dx = (_graphics.PreferredBackBufferWidth * 0.5f) - _player.Position.X;
-        float dy = (_graphics.PreferredBackBufferHeight * 0.5f) - _player.Position.Y;
-        _transform = Matrix.CreateTranslation(dx, dy, 0);
+        //float dx = (_graphics.PreferredBackBufferWidth * 0.5f) - _player.Position.X;
+        //float dy = (_graphics.PreferredBackBufferHeight * 0.5f) - _player.Position.Y;
+        //_transform = Matrix.CreateTranslation(dx, dy, 0);
     }
 }
