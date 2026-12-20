@@ -24,7 +24,7 @@ public class Sprite
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position)
     {
-        spriteBatch.Draw(_sprite, position * GameConstants.TILE_SIZE, _sourceRectangle, Color.White);
+        spriteBatch.Draw(_sprite, position, _sourceRectangle, Color.White);
     }
 
 }

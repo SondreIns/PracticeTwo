@@ -1,0 +1,58 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using PracticeTwo.Graphics;
+using PracticeTwo.Data;
+using System;
+
+
+public class Player
+{
+    private Sprite _sprite;
+    private Vector2 _position;
+    private TimeSpan _inputDelay = TimeSpan.FromMilliseconds(200);
+    private TimeSpan _inputDelayCounter;
+
+    public Vector2 Position => _position * GameConstants.TILE_SIZE;
+
+    public Player(Sprite sprite)
+    {
+        _sprite = sprite;
+        _position = new Vector2(4, 4);
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
+        {
+            _position += InputDirection();
+            _inputDelayCounter = TimeSpan.Zero;
+        }
+
+        _inputDelayCounter += gameTime.ElapsedGameTime;
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        _sprite.Draw(spriteBatch, Position);
+    }
+
+    private Vector2 InputDirection()
+    {
+        KeyboardState keyBoard = Keyboard.GetState();
+        
+        Vector2 dir = Vector2.Zero;
+
+        if (keyBoard.IsKeyDown(Keys.NumPad1)) dir =  new Vector2(-1, 1);
+        if (keyBoard.IsKeyDown(Keys.NumPad2)) dir =  new Vector2(0, 1);
+        if (keyBoard.IsKeyDown(Keys.NumPad3)) dir =  new Vector2(1, 1);
+        if (keyBoard.IsKeyDown(Keys.NumPad4)) dir =  new Vector2(-1, 0);
+
+        if (keyBoard.IsKeyDown(Keys.NumPad6)) dir =  new Vector2(1, 0);
+        if (keyBoard.IsKeyDown(Keys.NumPad7)) dir =  new Vector2(-1, -1);
+        if (keyBoard.IsKeyDown(Keys.NumPad8)) dir =  new Vector2(0, -1);
+        if (keyBoard.IsKeyDown(Keys.NumPad9)) dir =  new Vector2(1, -1);
+
+        return dir;
+    }
+}
