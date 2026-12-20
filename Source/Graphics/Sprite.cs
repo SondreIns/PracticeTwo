@@ -8,5 +8,17 @@ namespace PracticeTwo.Graphics;
 public class Sprite
 {
     private readonly Texture2D _sprite;
+    private readonly Rectangle _sourceRectangle;
+
+    public Sprite(Texture2D texture, Rectangle sourceRectangle)
+    {
+        _sprite = texture;
+        _sourceRectangle = sourceRectangle;
+    }
+
+    public void Draw(SpriteBatch spriteBatch, Vector2 position)
+    {
+        spriteBatch.Draw(_sprite, position, _sourceRectangle, Color.White);
+    }
 
 }
