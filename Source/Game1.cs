@@ -6,6 +6,7 @@ using PracticeTwo.Graphics;
 using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
+using PracticeTwo.Managers;
 
 namespace PracticeTwo;
 
@@ -55,6 +56,8 @@ public class Game1 : Game
         _testMap.GenerateMap(
             MapData.BasicSquareMap(32, 16), Vector2.Zero
         );
+
+        GridManager.SetObstacles(_testMap.Obstacle.ToArray());
     }
 
     protected override void Update(GameTime gameTime)

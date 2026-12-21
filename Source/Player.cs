@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Graphics;
 using PracticeTwo.Data;
 using System;
+using PracticeTwo.Managers;
 
 
 public class Player
@@ -25,7 +26,8 @@ public class Player
     {
         if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
         {
-            _position += InputDirection();
+            Vector2 targetPos = _position + InputDirection();
+            if(!GridManager.IsObstacle(targetPos)) _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
         }
 
