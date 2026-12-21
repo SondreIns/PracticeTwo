@@ -10,6 +10,11 @@ public class Sprite
     private readonly Texture2D _sprite;
     private readonly Rectangle _sourceRectangle;
 
+    public Sprite()
+    {
+        
+    }
+    
     public Sprite(Texture2D texture)
     {
         _sprite = texture;

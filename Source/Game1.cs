@@ -5,6 +5,7 @@ using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
+using PracticeTwo.Maps;
 
 namespace PracticeTwo;
 
@@ -18,7 +19,9 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private Texture2D _texture;
     private Player _player;
-    private Matrix _transform;
+    // private Matrix _transform;
+
+    private Map _testMap;
 
     public Game1()
     {
@@ -47,6 +50,11 @@ public class Game1 : Game
         _texture = Content.Load<Texture2D>("Art/prototype-template");
         Atlas = new TextureAtlas(_texture, GameConstants.TILE_SIZE);
         _player = new Player(Atlas.GetTile("DarkRed"));
+        _testMap = new Map(Atlas);
+
+        _testMap.GenerateMap(
+            ["11111111", "10000001", "10000001", "10000001", "10000001", "10000001", "10000001", "11111111",], Vector2.Zero
+        );
     }
 
     protected override void Update(GameTime gameTime)
@@ -66,13 +74,14 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _testMap.Draw(_spriteBatch);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
 
         // Debug ui draw
         ImGuiRenderer.BeforeLayout(gameTime);
-        ImGui.Begin("Hola world window text");
-        ImGui.Text("Schmee schmee");
+        ImGui.Begin("PLAYER_DEBUG");
+        ImGui.Text($"POS: {_player.Position / GameConstants.TILE_SIZE}");
         ImGui.End();
 
         // Finish drawing debug ui
