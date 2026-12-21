@@ -53,7 +53,7 @@ public class Game1 : Game
         _testMap = new Map(Atlas);
 
         _testMap.GenerateMap(
-            ["11111111", "10000001", "10000001", "10000001", "10000001", "10000001", "10000001", "11111111",], Vector2.Zero
+            MapData.BasicSquareMap(32, 16), Vector2.Zero
         );
     }
 
