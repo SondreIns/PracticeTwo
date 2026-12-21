@@ -3,11 +3,15 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Data;
 using PracticeTwo.Graphics;
+using ImGuiNET;
+using ImGuiNET.SampleProgram.XNA;
 
 namespace PracticeTwo;
 
 public class Game1 : Game
 {
+    public static ImGuiRenderer ImGuiRenderer { get; private set; }
+
     public TextureAtlas Atlas { get; private set; }
 
     private GraphicsDeviceManager _graphics;
@@ -25,12 +29,16 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
+        base.Initialize();
+
         _graphics.PreferredBackBufferWidth = 1280;
         _graphics.PreferredBackBufferHeight = 720;
         _graphics.ApplyChanges();
 
-        base.Initialize();
+        // IMGUI
+        ImGuiRenderer = new ImGuiRenderer(this);
+        ImGuiRenderer.RebuildFontAtlas();
+
     }
 
     protected override void LoadContent()
@@ -43,8 +51,6 @@ public class Game1 : Game
 
     protected override void Update(GameTime gameTime)
     {
-        // Exit the game if the Back button (GamePad) or Escape key (Keyboard) is pressed.
-        // (iOS does not allow programmatically closing an app.)
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
@@ -62,6 +68,16 @@ public class Game1 : Game
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
+
+        // Debug ui draw
+        ImGuiRenderer.BeforeLayout(gameTime);
+        ImGui.Begin("Hola world window text");
+        ImGui.Text("Schmee schmee");
+        ImGui.End();
+
+        // Finish drawing debug ui
+        ImGuiRenderer.AfterLayout();
+
         base.Draw(gameTime);
     }
 
