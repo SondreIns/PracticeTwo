@@ -19,7 +19,7 @@ public class Player
     public Player(Sprite sprite)
     {
         _sprite = sprite;
-        _position = new Vector2(4, 4);
+        _position = new Vector2(128, 128);
     }
 
     public void Update(GameTime gameTime)

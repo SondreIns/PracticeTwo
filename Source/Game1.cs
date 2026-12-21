@@ -7,6 +7,7 @@ using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
 using PracticeTwo.Managers;
+using PracticeTwo.Noise;
 
 namespace PracticeTwo;
 
@@ -20,7 +21,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private Texture2D _texture;
     private Player _player;
-    // private Matrix _transform;
+    private Matrix _transform;
 
     private Map _testMap;
 
@@ -53,11 +54,15 @@ public class Game1 : Game
         _player = new Player(Atlas.GetTile("DarkRed"));
         _testMap = new Map(Atlas);
 
-        _testMap.GenerateMap(
-            MapData.MapOne(), Vector2.Zero
-        );
+        // _testMap.GenerateMap(
+        //     MapData.MapOne(), Vector2.Zero
+        // );
 
-        GridManager.SetObstacles(_testMap.Obstacle.ToArray());
+        //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
+
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, 0.1f, 101230);
+        _testMap.GenerateRandomMap(noiseMap);
+
     }
 
     protected override void Update(GameTime gameTime)
@@ -76,7 +81,7 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
         _testMap.Draw(_spriteBatch);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
@@ -95,8 +100,8 @@ public class Game1 : Game
 
     private void CalculateCamTransform()
     {
-        //float dx = (_graphics.PreferredBackBufferWidth * 0.5f) - _player.Position.X;
-        //float dy = (_graphics.PreferredBackBufferHeight * 0.5f) - _player.Position.Y;
-        //_transform = Matrix.CreateTranslation(dx, dy, 0);
+        float dx = (_graphics.PreferredBackBufferWidth * 0.5f) - _player.Position.X;
+        float dy = (_graphics.PreferredBackBufferHeight * 0.5f) - _player.Position.Y;
+        _transform = Matrix.CreateTranslation(dx, dy, 0);
     }
 }
