@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Microsoft.Xna.Framework;
@@ -23,6 +24,7 @@ public class Map
 
     public void GenerateMap(string[] mapData, Vector2 origin)
     {
+        Random rand = new Random();
         List<Sprite> tiles = new();
         List<Vector2> positions = new();
         for(int y = 0; y < mapData.Length; y++)
@@ -33,7 +35,8 @@ public class Map
                 Vector2 pos = new Vector2(origin.X + x, origin.Y + y);
                 if(mapData[y][x].Equals('0'))
                 {
-                    sprite = _atlas.GetTile("LightYellow");
+                    string spriteCol = rand.Next(0, 21) > 0 ? "LightYellow" : "DarkYellow"; 
+                    sprite = _atlas.GetTile(spriteCol);
                     Walkable.Add(pos);
                 }
                 else

@@ -3,8 +3,8 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Graphics;
 using PracticeTwo.Data;
-using System;
 using PracticeTwo.Managers;
+using System;
 
 
 public class Player

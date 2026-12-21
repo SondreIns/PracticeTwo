@@ -54,7 +54,7 @@ public class Game1 : Game
         _testMap = new Map(Atlas);
 
         _testMap.GenerateMap(
-            MapData.BasicSquareMap(32, 16), Vector2.Zero
+            MapData.MapOne(), Vector2.Zero
         );
 
         GridManager.SetObstacles(_testMap.Obstacle.ToArray());
