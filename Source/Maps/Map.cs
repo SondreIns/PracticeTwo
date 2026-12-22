@@ -95,11 +95,11 @@ public class Map
 
     private string GetColour(float value)
     {
-        if(value <= -0.5) return _water;
-        if(value <= -0.1) return _grass;
-        if(value <= 0.1) return _highGrass;
-        if(value <= 0.3) return _mountainLow;
-        if(value <= 0.4) return _mountainHigh;
+        if(value <= -0.7) return _water;
+        if(value <= 0.4) return _grass;
+        if(value <= 0.6) return _highGrass;
+        if(value <= 0.7) return _mountainLow;
+        if(value <= 0.8) return _mountainHigh;
 
         return _snow; 
     }

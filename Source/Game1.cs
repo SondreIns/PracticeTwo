@@ -60,7 +60,7 @@ public class Game1 : Game
 
         //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
 
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, 0.1f, 101230);
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, 0.3f, 101230);
         _testMap.GenerateRandomMap(noiseMap);
 
     }
