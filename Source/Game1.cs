@@ -60,7 +60,7 @@ public class Game1 : Game
 
         int r = new Random().Next(0, 10000);
         DebugUi.Seed = r;
-        GridManager.GenerateRandomMap(256, 256, 0.5f, r);
+        GridManager.GenerateRandomMap(256, 256, 0.01f, r, 0, 0);
 
         _player.SetNewPos(GridManager.GetValidStartPos(256, 256));
     }

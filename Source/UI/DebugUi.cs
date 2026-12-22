@@ -21,8 +21,10 @@ public static class DebugUi
     // Map Gen
     public static int Width = 256;
     public static int Height = 256;
-    public static float Scale = 0.5f;
+    public static float Scale = 0.01f;
     public static int Seed = 1234;
+    public static int OffsetX = 0;
+    public static int OffsetY = 0;
 
     public static void Update(GameTime gameTime)
     {
@@ -49,9 +51,11 @@ public static class DebugUi
         ImGui.Begin("MAP_GENERATOR");
         ImGui.InputInt("WIDTH", ref Width);
         ImGui.InputInt("HEIGHT", ref Height);
-        ImGui.InputFloat("SCALE", ref Scale);
+        ImGui.SliderFloat("Scale", ref Scale, 0.001f, 0.1f);
         ImGui.InputInt("SEED", ref Seed);
-        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed);
+        ImGui.InputInt("OFFSET X", ref OffsetX);
+        ImGui.InputInt("OFFSET Y", ref OffsetY);
+        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed, OffsetX, OffsetY);
         ImGui.End();
     }
 
@@ -77,6 +81,7 @@ public static class DebugUi
 
     private static void DrawPlayerDebug()
     {
+        if(!PlayerDebug) return;
 
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {Player.Position / GameConstants.TILE_SIZE}");
