@@ -1,0 +1,58 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using PracticeTwo.Graphics;
+
+namespace PracticeTwo.Maps;
+
+public class Tile
+{
+    private Sprite _sprite;
+    public Vector2 Position { get; }
+    public TileType TileType { get; }
+    private Color _colour;
+
+    public Tile(Sprite sprite, Vector2 position, TileType tileType)
+    {
+        _sprite = sprite;
+        Position = position;
+        TileType = tileType;
+        SetColour();
+    }
+
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        _sprite.Draw(spriteBatch, Position, _colour);
+    }
+
+    private void SetColour()
+    {
+        switch (TileType)
+        {
+            case TileType.Ocean:
+                _colour = new Color(76, 47, 238);
+                break;
+            case TileType.Water:
+                _colour = new Color(91, 41, 255);
+                break;
+            case TileType.Beach:
+                _colour = new Color(215, 231, 4);
+                break;
+            case TileType.Grass:
+                _colour = new Color(0, 235, 35);
+                break;
+            case TileType.TundraGrass:
+                _colour = new Color(193, 242, 69);
+                break;
+            case TileType.Rock:
+                _colour = new Color(117, 117, 117);
+                break;
+            case TileType.Mountain:
+                _colour = new Color(176, 176, 176);
+                break;
+            default:
+                _colour = Color.White;
+                break;
+        }
+    }
+
+}

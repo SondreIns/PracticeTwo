@@ -32,4 +32,9 @@ public class Sprite
         spriteBatch.Draw(_sprite, position, _sourceRectangle, Color.White);
     }
 
+    public void Draw(SpriteBatch spriteBatch, Vector2 position, Color colour)
+    {
+        spriteBatch.Draw(_sprite, position, colour);
+    }
+
 }
