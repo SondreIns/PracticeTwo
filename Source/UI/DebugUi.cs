@@ -35,7 +35,10 @@ public static class DebugUi
         if(!MapGenUi) return;
 
         ImGui.Begin("MAP_GENERATOR");
+        ImGui.InputInt("Width", ref Width);
+        ImGui.InputInt("Height", ref Height);
         ImGui.InputFloat("SCALE", ref Scale);
+        ImGui.InputInt("Seed", ref Seed);
         if (ImGui.Button("Generate new map")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed);
         ImGui.End();
     }

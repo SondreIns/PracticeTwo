@@ -15,6 +15,8 @@ public static class GridManager
     public static void SetObstacles(Vector2[] obstacles) => Obstacles = obstacles.ToHashSet();
     public static bool IsObstacle(Vector2 pos) => Obstacles.Contains(pos);
 
+    public static void SetMap(Map map) => CurrentMap = map;
+
     public static void GenerateRandomMap(int width, int height, float scale, int seed)
     {
         float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed);

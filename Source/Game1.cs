@@ -8,6 +8,8 @@ using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
 using PracticeTwo.UI;
 using PracticeTwo.Noise;
+using PracticeTwo.Managers;
+using PracticeTwo.Input;
 
 namespace PracticeTwo;
 
@@ -56,15 +58,14 @@ public class Game1 : Game
         Atlas = new TextureAtlas(_texture, GameConstants.TILE_SIZE);
         _player = new Player(Atlas.GetTile("DarkRed"));
         _testMap = new Map(Atlas);
-
+        GridManager.SetMap(_testMap);
         // _testMap.GenerateMap(
         //     MapData.MapOne(), Vector2.Zero
         // );
 
         //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
 
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, _scale, 101230);
-        _testMap.GenerateRandomMap(noiseMap);
+        GridManager.GenerateRandomMap(256, 256, 0.5f, 1234);
 
     }
 
@@ -73,6 +74,9 @@ public class Game1 : Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 
+        InputManager.Update(gameTime);
+        DebugUi.Update(gameTime);
+        
         _player.Update(gameTime);
         CalculateCamTransform();
 
@@ -95,6 +99,8 @@ public class Game1 : Game
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {_player.Position / GameConstants.TILE_SIZE}");
         ImGui.End();
+
+        DebugUi.Draw(gameTime);
 
         // Finish drawing debug ui
         ImGuiRenderer.AfterLayout();
