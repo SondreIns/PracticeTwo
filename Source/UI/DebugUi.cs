@@ -2,6 +2,7 @@ using System;
 using ImGuiNET;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using PracticeTwo.Data;
 using PracticeTwo.Input;
 using PracticeTwo.Managers;
 
@@ -13,6 +14,9 @@ public static class DebugUi
     public static bool Overview = false;
     public static bool MapGenUi = false;
     public static bool Performance = false;
+    public static bool PlayerDebug = true;
+    
+    public static Player Player;
 
     // Map Gen
     public static int Width = 256;
@@ -33,11 +37,14 @@ public static class DebugUi
         DrawOverviewWindow();
         DrawMapGenUi();
         DrawPerformanceWindow(gameTime);
+        DrawPlayerDebug();
     }
+
+    public static void SetPlayer(Player player) => Player = player;
 
     private static void DrawMapGenUi()
     {
-        if (!MapGenUi || !Overview) return;
+        if (!MapGenUi) return;
 
         ImGui.Begin("MAP_GENERATOR");
         ImGui.InputInt("WIDTH", ref Width);
@@ -50,7 +57,7 @@ public static class DebugUi
 
     private static void DrawPerformanceWindow(GameTime gameTime)
     {
-        if (!Performance || !Overview) return;
+        if (!Performance) return;
         float fps = (float)Math.Round(1.0f / (float)gameTime.ElapsedGameTime.TotalSeconds, 4);
         ImGui.Begin("PERFORMANCE");
         ImGui.Text("FPS: " + fps);
@@ -62,8 +69,18 @@ public static class DebugUi
         if (!Overview) return;
 
         ImGui.Begin("DEBUG_UI");
+        ImGui.Checkbox("PLAYER DEBUG", ref PlayerDebug);
         ImGui.Checkbox("PERFORMANCE", ref Performance);
         ImGui.Checkbox("MAP GENERATOR", ref MapGenUi);
+        ImGui.End();
+    }
+
+    private static void DrawPlayerDebug()
+    {
+
+        ImGui.Begin("PLAYER_DEBUG");
+        ImGui.Text($"POS: {Player.Position / GameConstants.TILE_SIZE}");
+        if (ImGui.Button("UNSTUCK")) Player.SetNewPos(GridManager.GetValidStartPos(Width, Height));
         ImGui.End();
     }
 }

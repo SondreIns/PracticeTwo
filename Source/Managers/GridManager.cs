@@ -11,7 +11,7 @@ public static class GridManager
     public static Map CurrentMap { get; private set; }
     public static Dictionary<Vector2, Tile> AllTiles = new();
 
-    public static bool IsObstacle(Vector2 pos) => AllTiles[pos].TileType == TileType.Snow;
+    public static bool IsObstacle(Vector2 pos) => AllTiles[pos].TileType == TileType.Ocean || AllTiles[pos].TileType == TileType.Water;
 
     public static void AddToTiles(Tile tile)
     {
@@ -31,6 +31,12 @@ public static class GridManager
 
     public static Vector2 GetValidStartPos(int width, int height)
     {
-        return Vector2.Zero;
+        Vector2 result = new Vector2(width * 0.5f, height * 0.5f);
+        while(IsObstacle(result))
+        {
+            result += new Vector2(16, 16);
+        }
+
+        return result;
     }
 }

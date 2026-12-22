@@ -54,6 +54,7 @@ public class Game1 : Game
         _texture = Content.Load<Texture2D>("Art/prototype-template");
         Atlas = new TextureAtlas(_texture, GameConstants.TILE_SIZE);
         _player = new Player(Atlas.GetTile("DarkRed"));
+        DebugUi.SetPlayer(_player);
         _testMap = new Map(Atlas);
         GridManager.SetMap(_testMap);
 
@@ -61,6 +62,7 @@ public class Game1 : Game
         DebugUi.Seed = r;
         GridManager.GenerateRandomMap(256, 256, 0.5f, r);
 
+        _player.SetNewPos(GridManager.GetValidStartPos(256, 256));
     }
 
     protected override void Update(GameTime gameTime)
@@ -89,10 +91,6 @@ public class Game1 : Game
 
         // Debug ui draw
         ImGuiRenderer.BeforeLayout(gameTime);
-
-        ImGui.Begin("PLAYER_DEBUG");
-        ImGui.Text($"POS: {_player.Position / GameConstants.TILE_SIZE}");
-        ImGui.End();
 
         DebugUi.Draw(gameTime);
 

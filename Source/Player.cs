@@ -22,7 +22,7 @@ public class Player
         _position = new Vector2(128, 128);
     }
 
-    public void SetStartPos(Vector2 pos) => _position = pos;
+    public void SetNewPos(Vector2 pos) => _position = pos;
 
     public void Update(GameTime gameTime)
     {
