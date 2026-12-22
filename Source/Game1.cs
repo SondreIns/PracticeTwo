@@ -23,6 +23,9 @@ public class Game1 : Game
     private Player _player;
     private Matrix _transform;
 
+    private float _scale = 0.3f;
+    private string _scaleString = "0.3";
+
     private Map _testMap;
 
     public Game1()
@@ -60,7 +63,7 @@ public class Game1 : Game
 
         //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
 
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, 0.3f, 101230);
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, _scale, 101230);
         _testMap.GenerateRandomMap(noiseMap);
 
     }
@@ -88,14 +91,26 @@ public class Game1 : Game
 
         // Debug ui draw
         ImGuiRenderer.BeforeLayout(gameTime);
+
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {_player.Position / GameConstants.TILE_SIZE}");
+        ImGui.End();
+
+        ImGui.Begin("MAP_SETTINGS_TEST");
+        ImGui.InputFloat("SCALE", ref _scale);
+        if(ImGui.Button("Activate!")) RegenerateTest();
         ImGui.End();
 
         // Finish drawing debug ui
         ImGuiRenderer.AfterLayout();
 
         base.Draw(gameTime);
+    }
+
+    private void RegenerateTest()
+    {
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, _scale, 101230);
+        _testMap.GenerateRandomMap(noiseMap);
     }
 
     private void CalculateCamTransform()
