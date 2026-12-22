@@ -5,10 +5,11 @@ namespace PracticeTwo.Noise;
 
 public static class NoiseGenerator
 {
-    public static float[,] GenerateNoiseMap(int width, int height, float scale, int seed, int offsetX, int offsetY)
+    public static float[,] GenerateNoiseMap(int width, int height, float scale, int seed, int offsetX, int offsetY, int noiseType)
     {
         FastNoiseLite noise = new FastNoiseLite(seed);
-        noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);
+        if(noiseType == 0) noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);
+        else noise.SetNoiseType(FastNoiseLite.NoiseType.Perlin);
         noise.SetFrequency(scale);
         float[,] noiseMap = new float[width, height];
 

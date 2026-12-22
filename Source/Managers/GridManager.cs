@@ -22,10 +22,10 @@ public static class GridManager
 
     public static void SetMap(Map map) => CurrentMap = map;
 
-    public static void GenerateRandomMap(int width, int height, float scale, int seed, int offsetX, int offsetY)
+    public static void GenerateRandomMap(int width, int height, float scale, int seed, int offsetX, int offsetY, int noiseType)
     {
         AllTiles.Clear();
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed, offsetX, offsetY);
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed, offsetX, offsetY, noiseType);
         CurrentMap.GenerateRandomMap(noiseMap);   
     }
 

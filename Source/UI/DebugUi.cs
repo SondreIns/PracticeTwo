@@ -25,6 +25,7 @@ public static class DebugUi
     public static int Seed = 1234;
     public static int OffsetX = 0;
     public static int OffsetY = 0;
+    public static int NoiseType = 0;
 
     public static void Update(GameTime gameTime)
     {
@@ -47,6 +48,7 @@ public static class DebugUi
     private static void DrawMapGenUi()
     {
         if (!MapGenUi) return;
+        string[] test = ["Simplex", "Perlin"];
 
         ImGui.Begin("MAP_GENERATOR");
         ImGui.InputInt("WIDTH", ref Width);
@@ -55,7 +57,20 @@ public static class DebugUi
         ImGui.InputInt("SEED", ref Seed);
         ImGui.InputInt("OFFSET X", ref OffsetX);
         ImGui.InputInt("OFFSET Y", ref OffsetY);
-        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed, OffsetX, OffsetY);
+
+        if(ImGui.BeginCombo("test", test[NoiseType]))
+        {
+            for(int i = 0; i < test.Length; i++)
+            {
+                bool isSelected = test[NoiseType] == test[i];
+                if(ImGui.Selectable(test[i], isSelected)) NoiseType = i;
+
+                if(isSelected) ImGui.SetItemDefaultFocus();
+            }
+            ImGui.EndCombo();
+        }
+
+        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed, OffsetX, OffsetY, NoiseType);
         ImGui.End();
     }
 
