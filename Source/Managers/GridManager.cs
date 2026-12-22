@@ -9,23 +9,28 @@ namespace PracticeTwo.Managers;
 public static class GridManager
 {
     public static Map CurrentMap { get; private set; }
+    public static Dictionary<Vector2, Tile> AllTiles = new();
 
-    public static HashSet<Vector2> Obstacles = new();
+    public static bool IsObstacle(Vector2 pos) => AllTiles[pos].TileType == TileType.Snow;
 
-    public static void SetObstacles(Vector2[] obstacles) => Obstacles = obstacles.ToHashSet();
-    public static bool IsObstacle(Vector2 pos) => Obstacles.Contains(pos);
+    public static void AddToTiles(Tile tile)
+    {
+        AllTiles.Add(tile.Position, tile);
+    }
+
+    public static void ClearTiles() => AllTiles.Clear();
 
     public static void SetMap(Map map) => CurrentMap = map;
 
     public static void GenerateRandomMap(int width, int height, float scale, int seed)
     {
+        AllTiles.Clear();
         float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed);
         CurrentMap.GenerateRandomMap(noiseMap);   
-    } 
+    }
 
-    public static void GenerateRandomMapTwo(int width, int height, float scale, int seed)
+    public static Vector2 GetValidStartPos(int width, int height)
     {
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed);
-        CurrentMap.GenerateRandomMapTest(noiseMap);
+        return Vector2.Zero;
     }
 }

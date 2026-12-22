@@ -7,7 +7,6 @@ using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
 using PracticeTwo.UI;
-using PracticeTwo.Noise;
 using PracticeTwo.Managers;
 using PracticeTwo.Input;
 using System;
@@ -57,17 +56,10 @@ public class Game1 : Game
         _player = new Player(Atlas.GetTile("DarkRed"));
         _testMap = new Map(Atlas);
         GridManager.SetMap(_testMap);
-        // _testMap.GenerateMap(
-        //     MapData.MapOne(), Vector2.Zero
-        // );
-
-        //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
 
         int r = new Random().Next(0, 10000);
         DebugUi.Seed = r;
-
-        //GridManager.GenerateRandomMap(256, 256, 0.5f, r);
-        GridManager.GenerateRandomMapTwo(256, 256, 0.5f, r);
+        GridManager.GenerateRandomMap(256, 256, 0.5f, r);
 
     }
 
@@ -91,7 +83,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
-        _testMap.DrawTiles(_spriteBatch);
+        _testMap.Draw(_spriteBatch);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
 

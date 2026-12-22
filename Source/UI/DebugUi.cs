@@ -14,7 +14,6 @@ public static class DebugUi
     public static bool MapGenUi = false;
     public static bool Performance = false;
 
-
     // Map Gen
     public static int Width = 256;
     public static int Height = 256;
@@ -41,11 +40,11 @@ public static class DebugUi
         if (!MapGenUi || !Overview) return;
 
         ImGui.Begin("MAP_GENERATOR");
-        ImGui.InputInt("Width", ref Width);
-        ImGui.InputInt("Height", ref Height);
+        ImGui.InputInt("WIDTH", ref Width);
+        ImGui.InputInt("HEIGHT", ref Height);
         ImGui.InputFloat("SCALE", ref Scale);
-        ImGui.InputInt("Seed", ref Seed);
-        if (ImGui.Button("Generate new map")) GridManager.GenerateRandomMapTwo(Width, Height, Scale, Seed);
+        ImGui.InputInt("SEED", ref Seed);
+        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed);
         ImGui.End();
     }
 
