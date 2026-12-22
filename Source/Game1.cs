@@ -10,6 +10,7 @@ using PracticeTwo.UI;
 using PracticeTwo.Noise;
 using PracticeTwo.Managers;
 using PracticeTwo.Input;
+using System;
 
 namespace PracticeTwo;
 
@@ -24,9 +25,6 @@ public class Game1 : Game
     private Texture2D _texture;
     private Player _player;
     private Matrix _transform;
-
-    private float _scale = 0.3f;
-    private string _scaleString = "0.3";
 
     private Map _testMap;
 
@@ -65,7 +63,10 @@ public class Game1 : Game
 
         //GridManager.SetObstacles(_testMap.Obstacle.ToArray());
 
-        GridManager.GenerateRandomMap(256, 256, 0.5f, 1234);
+        int r = new Random().Next(0, 10000);
+        DebugUi.Seed = r;
+
+        GridManager.GenerateRandomMap(256, 256, 0.5f, r);
 
     }
 
@@ -106,12 +107,6 @@ public class Game1 : Game
         ImGuiRenderer.AfterLayout();
 
         base.Draw(gameTime);
-    }
-
-    private void RegenerateTest()
-    {
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(256, 256, _scale, 101230);
-        _testMap.GenerateRandomMap(noiseMap);
     }
 
     private void CalculateCamTransform()
