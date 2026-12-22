@@ -8,8 +8,11 @@ public static class NoiseGenerator
     public static float[,] GenerateNoiseMap(int width, int height, float scale, int seed, int offsetX, int offsetY, int noiseType)
     {
         FastNoiseLite noise = new FastNoiseLite(seed);
+
         if(noiseType == 0) noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2);
+        else if(noiseType == 1) noise.SetNoiseType(FastNoiseLite.NoiseType.OpenSimplex2S);
         else noise.SetNoiseType(FastNoiseLite.NoiseType.Perlin);
+        
         noise.SetFrequency(scale);
         float[,] noiseMap = new float[width, height];
 

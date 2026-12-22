@@ -14,7 +14,7 @@ public static class DebugUi
     public static bool Overview = false;
     public static bool MapGenUi = false;
     public static bool Performance = false;
-    public static bool PlayerDebug = true;
+    public static bool PlayerDebug = false;
     
     public static Player Player;
 
@@ -26,6 +26,9 @@ public static class DebugUi
     public static int OffsetX = 0;
     public static int OffsetY = 0;
     public static int NoiseType = 0;
+    public static string[] NoiseTypes = ["Simplex2", "Simplex2S", "Perlin"];
+    public static int PlayerX = 0;
+    public static int PlayerY = 0;
 
     public static void Update(GameTime gameTime)
     {
@@ -43,27 +46,31 @@ public static class DebugUi
         DrawPlayerDebug();
     }
 
-    public static void SetPlayer(Player player) => Player = player;
+    public static void SetPlayer(Player player)
+    {
+        Player = player;
+        PlayerX = (int)Player.Position.X / GameConstants.TILE_SIZE;
+        PlayerY = (int)Player.Position.Y / GameConstants.TILE_SIZE;
+    }
 
     private static void DrawMapGenUi()
     {
         if (!MapGenUi) return;
-        string[] test = ["Simplex", "Perlin"];
 
         ImGui.Begin("MAP_GENERATOR");
         ImGui.InputInt("WIDTH", ref Width);
         ImGui.InputInt("HEIGHT", ref Height);
-        ImGui.SliderFloat("Scale", ref Scale, 0.001f, 0.1f);
+        ImGui.SliderFloat("SCALE", ref Scale, 0.001f, 0.1f);
         ImGui.InputInt("SEED", ref Seed);
         ImGui.InputInt("OFFSET X", ref OffsetX);
         ImGui.InputInt("OFFSET Y", ref OffsetY);
 
-        if(ImGui.BeginCombo("test", test[NoiseType]))
+        if(ImGui.BeginCombo("NOISE TYPE", NoiseTypes[NoiseType]))
         {
-            for(int i = 0; i < test.Length; i++)
+            for(int i = 0; i < NoiseTypes.Length; i++)
             {
-                bool isSelected = test[NoiseType] == test[i];
-                if(ImGui.Selectable(test[i], isSelected)) NoiseType = i;
+                bool isSelected = NoiseTypes[NoiseType] == NoiseTypes[i];
+                if(ImGui.Selectable(NoiseTypes[i], isSelected)) NoiseType = i;
 
                 if(isSelected) ImGui.SetItemDefaultFocus();
             }
@@ -100,7 +107,10 @@ public static class DebugUi
 
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {Player.Position / GameConstants.TILE_SIZE}");
-        if (ImGui.Button("UNSTUCK")) Player.SetNewPos(GridManager.GetValidStartPos(Width, Height));
+        ImGui.NewLine();
+        ImGui.InputInt("X", ref PlayerX);
+        ImGui.InputInt("Y", ref PlayerY);
+        if (ImGui.Button("TELEPORT")) Player.SetNewPos(new Vector2(PlayerX, PlayerY));
         ImGui.End();
     }
 }
