@@ -34,7 +34,7 @@ public class Sprite
 
     public void Draw(SpriteBatch spriteBatch, Vector2 position, Color colour)
     {
-        spriteBatch.Draw(_sprite, position, colour);
+        spriteBatch.Draw(_sprite, position, _sourceRectangle, colour);
     }
 
 }

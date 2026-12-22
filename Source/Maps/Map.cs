@@ -25,6 +25,9 @@ public class Map
 
     private readonly TextureAtlas _atlas;
 
+    // New tiles
+    public Tile[] ColTiles { get; private set; }
+
     public Map(TextureAtlas atlas)
     {
         _atlas = atlas;
@@ -85,11 +88,60 @@ public class Map
         Tiles = tiles.ToArray();
     }
 
+    public void GenerateRandomMapTest(float[,] noiseMap)
+    {
+        int width = noiseMap.GetLength(0);
+        int height = noiseMap.GetLength(1);
+        List<Tile> tiles = new ();
+
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                Tile tile = new Tile(_atlas.GetTile(_snow), new Vector2(x, y), EvaluateHeight(noiseMap[x, y]));
+                tiles.Add(tile);
+            }
+        }
+
+        ColTiles = tiles.ToArray();
+    }
+
     public void Draw(SpriteBatch spriteBatch)
     {
         for(int i = 0; i < TilePositions.Length; i++)
         {
             Tiles[i].Draw(spriteBatch, TilePositions[i] * GameConstants.TILE_SIZE);
+        }
+    }
+
+    public void DrawTiles(SpriteBatch spriteBatch)
+    {
+        foreach(Tile tile in ColTiles)
+        {
+            tile.Draw(spriteBatch);
+        }
+    }
+
+    private TileType EvaluateHeight(float value)
+    {
+        switch(value)
+        {
+            case <= -0.65f:
+                return TileType.Ocean;
+            case <= -0.5f:
+                return TileType.Water;
+            case <= -0.4f:
+                return TileType.Beach;
+            case <= 0.3f:
+                return TileType.Grass;
+            case <= 0.5f:
+                return TileType.TundraGrass;
+            case <= 0.7f:
+                return TileType.Rock;
+            case <= 0.8f:
+                return TileType.Mountain;
+            default:
+                return TileType.Snow;
         }
     }
 

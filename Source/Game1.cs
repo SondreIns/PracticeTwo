@@ -27,7 +27,7 @@ public class Game1 : Game
     private Matrix _transform;
 
     private Map _testMap;
-
+    
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -66,7 +66,8 @@ public class Game1 : Game
         int r = new Random().Next(0, 10000);
         DebugUi.Seed = r;
 
-        GridManager.GenerateRandomMap(256, 256, 0.5f, r);
+        //GridManager.GenerateRandomMap(256, 256, 0.5f, r);
+        GridManager.GenerateRandomMapTwo(256, 256, 0.5f, r);
 
     }
 
@@ -90,7 +91,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
-        _testMap.Draw(_spriteBatch);
+        _testMap.DrawTiles(_spriteBatch);
         _player.Draw(_spriteBatch);
         _spriteBatch.End();
 

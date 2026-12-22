@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 
 namespace PracticeTwo.Maps;
@@ -21,7 +22,7 @@ public class Tile
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        _sprite.Draw(spriteBatch, Position, _colour);
+        _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, _colour);
     }
 
     private void SetColour()

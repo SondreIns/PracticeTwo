@@ -39,7 +39,7 @@ public static class DebugUi
         ImGui.InputInt("Height", ref Height);
         ImGui.InputFloat("SCALE", ref Scale);
         ImGui.InputInt("Seed", ref Seed);
-        if (ImGui.Button("Generate new map")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed);
+        if (ImGui.Button("Generate new map")) GridManager.GenerateRandomMapTwo(Width, Height, Scale, Seed);
         ImGui.End();
     }
 }
