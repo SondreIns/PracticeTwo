@@ -6,7 +6,7 @@ using PracticeTwo.Graphics;
 using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
-using PracticeTwo.Managers;
+using PracticeTwo.UI;
 using PracticeTwo.Noise;
 
 namespace PracticeTwo;
@@ -94,11 +94,6 @@ public class Game1 : Game
 
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {_player.Position / GameConstants.TILE_SIZE}");
-        ImGui.End();
-
-        ImGui.Begin("MAP_SETTINGS_TEST");
-        ImGui.InputFloat("SCALE", ref _scale);
-        if(ImGui.Button("Activate!")) RegenerateTest();
         ImGui.End();
 
         // Finish drawing debug ui
