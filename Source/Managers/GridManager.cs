@@ -29,6 +29,12 @@ public static class GridManager
         CurrentMap.GenerateRandomMap(noiseMap);   
     }
 
+    public static Chunk GenerateChunk(int width, int height, float scale, int seed, Vector2 origin, Vector2 offset, Vector2 id)
+    {
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed, (int)offset.X, (int)offset.Y, 0);
+        return CurrentMap.GenerateChunk(noiseMap, origin, width, id);
+    }
+
     public static Vector2 GetValidStartPos(int width, int height)
     {
         Vector2 result = new Vector2(width * 0.5f, height * 0.5f);

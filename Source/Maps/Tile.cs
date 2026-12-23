@@ -8,13 +8,18 @@ namespace PracticeTwo.Maps;
 public class Tile
 {
     private Sprite _sprite;
-    public Vector2 Position { get; }
-    public TileType TileType { get; }
+    public Vector2 Position { get; private set; }
+    public TileType TileType { get; private set; }
     private Color _colour;
 
     public Tile(Sprite sprite, Vector2 position, TileType tileType)
     {
         _sprite = sprite;
+        SetTile(position, tileType);
+    }
+
+    public void SetTile(Vector2 position, TileType tileType)
+    {
         Position = position;
         TileType = tileType;
         SetColour();
@@ -23,6 +28,11 @@ public class Tile
     public void Draw(SpriteBatch spriteBatch)
     {
         _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, _colour);
+    }
+
+    public void DebugDraw(SpriteBatch spriteBatch)
+    {
+        _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, Color.Red);
     }
 
     private void SetColour()

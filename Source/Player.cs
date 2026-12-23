@@ -19,7 +19,7 @@ public class Player
     public Player(Sprite sprite)
     {
         _sprite = sprite;
-        _position = new Vector2(128, 128);
+        _position = new Vector2(0, 0);
     }
 
     public void SetNewPos(Vector2 pos) => _position = pos;
@@ -29,7 +29,8 @@ public class Player
         if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
         {
             Vector2 targetPos = _position + InputDirection();
-            if(!GridManager.IsObstacle(targetPos)) _position = targetPos;
+            //if(!GridManager.IsObstacle(targetPos)) 
+                _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
         }
 

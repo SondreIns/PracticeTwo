@@ -38,6 +38,25 @@ public class Map
         ColTiles = tiles.ToArray();
     }
 
+    public Chunk GenerateChunk(float[,] noiseMap, Vector2 origin, int chunkSize, Vector2 chunkId)
+    {
+        Dictionary<Tile, Vector2> tiles = new Dictionary<Tile, Vector2>();
+        Dictionary<Vector2, Tile> positions = new Dictionary<Vector2, Tile>();
+        int chunkOffSet = chunkSize / 2;
+        
+        for(int y = 0; y < chunkSize; y++)
+        {
+            for(int x = 0; x < chunkSize; x++)
+            {
+                Tile tile = new Tile(_atlas.GetTile("White"), new Vector2(x - chunkOffSet, y - chunkOffSet) + origin, EvaluateHeight(noiseMap[x, y]));
+                tiles.Add(tile, tile.Position);
+                positions.Add(tile.Position, tile);
+            }
+        }
+
+        return new Chunk(tiles, positions, chunkId);
+    }
+
     public void Draw(SpriteBatch spriteBatch)
     {
         foreach(Tile tile in ColTiles)
@@ -54,7 +73,7 @@ public class Map
                 return TileType.Ocean;
             case <= -0.5f:
                 return TileType.Water;
-            case <= -0.4f:
+            case <= -0.45f:
                 return TileType.Beach;
             case <= 0.3f:
                 return TileType.Grass;
