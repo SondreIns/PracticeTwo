@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using PracticeTwo.Graphics;
 using PracticeTwo.Maps;
 using PracticeTwo.Noise;
 
@@ -29,10 +30,12 @@ public static class GridManager
         CurrentMap.GenerateRandomMap(noiseMap);   
     }
 
-    public static Chunk GenerateChunk(int width, int height, float scale, int seed, Vector2 origin, Vector2 offset, Vector2 id)
+    public static Chunk GenerateChunk(TextureAtlas atlas, int chunkSize, float scale, int seed, Vector2 origin, Vector2 offset, Vector2 coordinate)
     {
-        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(width, height, scale, seed, (int)offset.X, (int)offset.Y, 0);
-        return CurrentMap.GenerateChunk(noiseMap, origin, width, id);
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(chunkSize, chunkSize, scale, seed, (int)offset.X, (int)offset.Y, 0);
+        Chunk chunk = new Chunk(atlas, chunkSize, coordinate);
+        chunk.Generate(noiseMap, origin);
+        return chunk;
     }
 
     public static Vector2 GetValidStartPos(int width, int height)

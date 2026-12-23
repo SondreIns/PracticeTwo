@@ -27,7 +27,7 @@ public class Game1 : Game
 
     private Map _testMap;
 
-    private Chunk _chunk1, _chunk2, _chunk3;
+    private Chunk _chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9;
     
     public Game1()
     {
@@ -64,9 +64,17 @@ public class Game1 : Game
         DebugUi.Seed = r;
         GridManager.GenerateRandomMap(256, 256, 0.01f, r, 0, 0, 0);
 
-        // _chunk1 = GridManager.GenerateChunk(8, 8, 0.01f, r, Vector2.Zero, Vector2.Zero, Vector2.Zero);
-        // _chunk2 = GridManager.GenerateChunk(8, 8, 0.01f, r, new Vector2(-8, 0), new Vector2(-8, 0), new Vector2(-1, 0));
-        // _chunk3 = GridManager.GenerateChunk(8, 8, 0.01f, r, new Vector2(8, 0), new Vector2(8, 0), new Vector2(1, 0));
+        _chunk1 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, Vector2.Zero, Vector2.Zero, Vector2.Zero);
+        _chunk2 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(-8, -8), new Vector2(-8, -8), new Vector2(-1, -1));
+        _chunk3 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(0, -8), new Vector2(0, -8), new Vector2(0, -1));
+        _chunk4 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(8, -8), new Vector2(8, -8), new Vector2(1, -1));
+        _chunk5 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(-8, 0), new Vector2(-8, 0), new Vector2(-1, 0));
+        _chunk6 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(8, 0), new Vector2(8, 0), new Vector2(1, 0));
+        _chunk7 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(-8, 8), new Vector2(-8, 8), new Vector2(-1, 1));
+        _chunk8 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(0, 8), new Vector2(0, 8), new Vector2(0, 1));
+        _chunk9 = GridManager.GenerateChunk(Atlas, 8, 0.01f, r, new Vector2(8, 8), new Vector2(8, 8), new Vector2(1, 1));
+
+        ChunkManager.Chunks = [_chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9];
 
         //_player.SetNewPos(GridManager.GetValidStartPos(256, 256));
     }
@@ -91,11 +99,9 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
-        _testMap.Draw(_spriteBatch);
-        
-        // _chunk1.Draw(_spriteBatch);
-        // _chunk2.Draw(_spriteBatch);
-        // _chunk3.Draw(_spriteBatch);
+        //_testMap.Draw(_spriteBatch);
+
+        ChunkManager.Draw(_spriteBatch);
 
         _player.Draw(_spriteBatch);
         _spriteBatch.End();

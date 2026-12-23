@@ -54,7 +54,7 @@ public class Map
             }
         }
 
-        return new Chunk(chunkSize, tiles, positions, chunkId);
+        return new Chunk(_atlas, chunkSize, tiles, positions, chunkId);
     }
 
     public void Draw(SpriteBatch spriteBatch)
