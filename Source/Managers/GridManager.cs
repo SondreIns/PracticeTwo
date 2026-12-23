@@ -38,6 +38,12 @@ public static class GridManager
         return chunk;
     }
 
+    public static void RegenerateChunk(Chunk chunk, Vector2 origin, float scale, int seed, Vector2 offset, Vector2 coordinate)
+    {
+        float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(chunk.ChunkSize, chunk.ChunkSize, scale, seed, (int)offset.X, (int)offset.Y, 0);
+        chunk.Regenerate(noiseMap, origin, coordinate);
+    }
+
     public static Vector2 GetValidStartPos(int width, int height)
     {
         Vector2 result = new Vector2(width * 0.5f, height * 0.5f);

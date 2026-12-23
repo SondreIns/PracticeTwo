@@ -14,7 +14,7 @@ public class Chunk
 
     public int ChunkSize { get; private set; } = 128; 
     public Vector2 Center;
-    public Vector2 ChunkCoordinate { get; }
+    public Vector2 ChunkCoordinate { get; private set; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }
 
@@ -56,18 +56,18 @@ public class Chunk
         TilePositions = positions;
     }
 
-    public void Regenerate(float[,] noiseMap, Vector2 origin, int chunkSize)
+    public void Regenerate(float[,] noiseMap, Vector2 origin, Vector2 newCoordinate)
     {
         Tile[] previousTiles = Tiles.Keys.ToArray();
         int i = 0;
 
         Dictionary<Tile, Vector2> tiles = new Dictionary<Tile, Vector2>();
         Dictionary<Vector2, Tile> positions = new Dictionary<Vector2, Tile>();
-        int chunkOffSet = chunkSize / 2;
+        int chunkOffSet = ChunkSize / 2;
 
-        for (int y = 0; y < chunkSize; y++)
+        for (int y = 0; y < ChunkSize; y++)
         {
-            for (int x = 0; x < chunkSize; x++)
+            for (int x = 0; x < ChunkSize; x++)
             {
                 previousTiles[i].SetTile(new Vector2(x - chunkOffSet, y - chunkOffSet) + origin, EvaluateHeight(noiseMap[x, y]));
                 
@@ -80,6 +80,7 @@ public class Chunk
 
         Tiles = tiles;
         TilePositions = positions;
+        ChunkCoordinate = newCoordinate;
     }
 
     public void Draw(SpriteBatch spriteBatch)
