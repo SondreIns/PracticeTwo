@@ -9,17 +9,19 @@ namespace PracticeTwo.Maps;
 
 public class Chunk
 {
-    private const int CHUNK_SIZE = GameConstants.CHUNK_SIZE;
-    public Vector2 Center = new Vector2(CHUNK_SIZE * 0.5f, CHUNK_SIZE * 0.5f);
+    public int ChunkSize { get; private set; } = 128; 
+    public Vector2 Center;
     public Vector2 ChunkCoordinate { get; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }
 
-    public Chunk(Dictionary<Tile, Vector2> tiles, Dictionary<Vector2, Tile> tilePositions, Vector2 chunkCoordinate)
+    public Chunk(int chunkSize, Dictionary<Tile, Vector2> tiles, Dictionary<Vector2, Tile> tilePositions, Vector2 chunkCoordinate)
     {
         Tiles = tiles;
         TilePositions = tilePositions;
         ChunkCoordinate = chunkCoordinate;
+        ChunkSize = chunkSize;
+        Center = new Vector2(ChunkSize * 0.5f, ChunkSize * 0.5f);
     }
 
     public void Draw(SpriteBatch spriteBatch)
