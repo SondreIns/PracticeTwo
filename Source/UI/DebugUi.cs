@@ -14,7 +14,7 @@ public static class DebugUi
     public static bool Overview = false;
     public static bool MapGenUi = false;
     public static bool Performance = false;
-    public static bool PlayerDebug = false;
+    public static bool PlayerDebug = true;
     
     public static Player Player;
 
@@ -107,10 +107,13 @@ public static class DebugUi
 
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {Player.Position / GameConstants.TILE_SIZE}");
+        ImGui.Text($"CHUNKPOS: {ChunkManager.RelativePlayerPosition}");
+        ImGui.Text($"CHUNKCOORD: {ChunkManager.CurrentChunk.ChunkCoordinate}");
         ImGui.NewLine();
         ImGui.InputInt("X", ref PlayerX);
         ImGui.InputInt("Y", ref PlayerY);
         if (ImGui.Button("TELEPORT")) Player.SetNewPos(new Vector2(PlayerX, PlayerY));
+
         ImGui.End();
     }
 }

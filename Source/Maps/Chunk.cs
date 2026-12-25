@@ -5,6 +5,7 @@ using PracticeTwo.Data;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
+using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -17,7 +18,7 @@ public class Chunk
     public Vector2 ChunkCoordinate { get; private set; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }
-    public int Bounds { get; }
+    public int Bounds => ChunkSize / 2;
 
     public Chunk(TextureAtlas atlas, int chunkSize, Dictionary<Tile, Vector2> tiles, Dictionary<Vector2, Tile> tilePositions, Vector2 chunkCoordinate)
     {
@@ -27,7 +28,9 @@ public class Chunk
         ChunkCoordinate = chunkCoordinate;
         ChunkSize = chunkSize;
         Center = new Vector2(ChunkSize * 0.5f, ChunkSize * 0.5f);
-        Bounds = ChunkSize / 2;
+
+        ChunkManager.ChunkLookup.Add(this, ChunkCoordinate);
+        ChunkManager.PosLookup.Add(ChunkCoordinate, this);
     }
 
     public Chunk(TextureAtlas atlas, int chunkSize, Vector2 chunkCoordinate)
@@ -36,6 +39,9 @@ public class Chunk
         ChunkSize = chunkSize;
         ChunkCoordinate = chunkCoordinate;
         Center = new Vector2(ChunkSize * 0.5f, ChunkSize * 0.5f);
+
+        ChunkManager.ChunkLookup.Add(this, ChunkCoordinate);
+        ChunkManager.PosLookup.Add(ChunkCoordinate, this);
     }
 
     public void Generate(float[,] noiseMap, Vector2 origin)
