@@ -77,6 +77,7 @@ public class Game1 : Game
         _chunk9 = GridManager.GenerateChunk(Atlas, 8, 0.01f, _r, new Vector2(8, 8), new Vector2(8, 8), new Vector2(1, 1));
 
         ChunkManager.Chunks = [_chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9];
+        ChunkManager.UpdateCurrentChunk(ChunkManager.Chunks[0], _player);
 
         //_player.SetNewPos(GridManager.GetValidStartPos(256, 256));
     }

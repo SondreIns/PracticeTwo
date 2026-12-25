@@ -32,6 +32,7 @@ public class Player
             //if(!GridManager.IsObstacle(targetPos)) 
                 _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
+            ChunkManager.UpdatePlayer(this);
         }
 
         _inputDelayCounter += gameTime.ElapsedGameTime;
