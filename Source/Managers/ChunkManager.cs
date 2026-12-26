@@ -17,6 +17,8 @@ public static class ChunkManager
     public static Chunk CurrentChunk { get; private set; }
     public static Vector2 LastPlayerPosition { get; private set; }
     public static Vector2 RelativePlayerPosition { get; private set; }
+    public static int Seed { get; private set; }
+    public static float Scale { get; private set; }
 
     public static void UpdateCurrentChunk(Chunk chunk, Player player)
     {
@@ -49,12 +51,14 @@ public static class ChunkManager
         LastPlayerPosition = position;
 
         Chunk newChunk = CurrentChunk;
+        Vector2 regenerateDir = Vector2.Zero;
 
         if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom right
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y + 1)];
             RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, -CurrentChunk.Bounds);
+            regenerateDir = Vector2.One;
         }
         else if (RelativePlayerPosition.X < -CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
@@ -104,6 +108,63 @@ public static class ChunkManager
         {
             Debug.WriteLine($"MOVED CHUNK FROM {CurrentChunk.ChunkCoordinate} TO  {newChunk.ChunkCoordinate}");
             CurrentChunk = newChunk;
+            Regenerate();
+        }
+    }
+
+    public static void SetGenInfo(int seed, float scale)
+    {
+        Seed = seed;
+        Scale = scale;
+    }
+
+    private static void UpdateChunkLookup(Vector2 oldCoord, Vector2 newCoord)
+    {
+        Chunk chunkToUpdate = PosLookup[oldCoord];
+        PosLookup.Remove(oldCoord);
+        PosLookup.Add(newCoord, chunkToUpdate);
+    }
+
+    private static void Regenerate()
+    {
+        Vector2[] allChunks = new Vector2[9];
+        List<Vector2> coordsToReload = new();
+        List<Chunk> chunksToReload = new();
+        int i = 0;
+
+        for(int x = -1; x <= 1; x++)
+        {
+            for (int y = -1; y <= 1; y++)
+            {
+                allChunks[i] = CurrentChunk.ChunkCoordinate + new Vector2(x, y);
+                i++;
+            }
+        }
+
+        foreach(Chunk chunk in Chunks)
+        {
+            bool doesExist = false;
+            foreach(Vector2 pos in allChunks)
+            {
+                if(pos == chunk.ChunkCoordinate)
+                {
+                    doesExist = true;
+                }
+            }
+            if(!doesExist)
+            {
+                coordsToReload.Add(chunk.ChunkCoordinate);
+                chunksToReload.Add(chunk);
+            }
+        }
+        
+        for(i = 0; i < coordsToReload.Count; i++)
+        {
+            Vector2 origin = coordsToReload[i] * GameConstants.TILE_SIZE;
+            GridManager.RegenerateChunk(chunksToReload[i], origin, Scale, Seed, origin, coordsToReload[i]);
+
+            UpdateChunkLookup(chunksToReload[i].ChunkCoordinate, coordsToReload[i]);
+            Debug.WriteLine(origin);
         }
     }
 

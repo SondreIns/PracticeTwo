@@ -29,7 +29,6 @@ public class Game1 : Game
 
     private Chunk _chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9;
     private int _r;
-    private int _debugtestifaf = 0;
     
     public Game1()
     {
@@ -92,16 +91,6 @@ public class Game1 : Game
         
         _player.Update(gameTime);
         CalculateCamTransform();
-
-        if(InputManager.Keyboard.WasKeyJustPressed(Keys.P))
-        {
-            if(_debugtestifaf == 0) GridManager.RegenerateChunk(_chunk4, new Vector2(-16, -8), 0.01f, _r, new Vector2(-16, -8), new Vector2(-2, -1));
-            else if (_debugtestifaf == 1) GridManager.RegenerateChunk(_chunk6, new Vector2(-16, 0), 0.01f, _r, new Vector2(-16, 0), new Vector2(-2, 0));
-            else if (_debugtestifaf == 2) GridManager.RegenerateChunk(_chunk9, new Vector2(-16, 8), 0.01f, _r, new Vector2(-16, 8), new Vector2(-2, 1));
-
-            _debugtestifaf++;
-        }
-
 
         base.Update(gameTime);
     }
