@@ -112,7 +112,7 @@ public static class DebugUi
         ImGui.NewLine();
         ImGui.InputInt("X", ref PlayerX);
         ImGui.InputInt("Y", ref PlayerY);
-        if (ImGui.Button("TELEPORT")) Player.SetNewPos(new Vector2(PlayerX, PlayerY));
+        if (ImGui.Button("TELEPORT")) ChunkManager.Teleport(new Vector2(PlayerX, PlayerY), Player);
 
         ImGui.End();
     }

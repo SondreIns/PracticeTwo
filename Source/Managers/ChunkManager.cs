@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System;
 
 namespace PracticeTwo.Managers;
 
@@ -133,7 +134,6 @@ public static class ChunkManager
 
         if (CurrentChunk != newChunk)
         {
-            Debug.WriteLine($"MOVED CHUNK FROM {CurrentChunk.ChunkCoordinate} TO  {newChunk.ChunkCoordinate}");
             CurrentChunk = newChunk;
             Regenerate(newChunk.ChunkCoordinate);
         }
@@ -150,6 +150,26 @@ public static class ChunkManager
         Chunk chunkToUpdate = PosLookup[oldCoord];
         PosLookup.Remove(oldCoord);
         PosLookup.Add(newCoord, chunkToUpdate);
+    }
+
+    private static void RegenerateAll(Vector2 coords, Vector2 chunkCoord)
+    {
+        int i = 0;
+        for(int x = -1; x <= 1; x++)
+        {
+            for (int y = -1; y <= 1; y++)
+            {
+                Vector2 newChunkCoord = chunkCoord + new Vector2(x, y);
+                UpdateChunkLookup(Chunks[i].ChunkCoordinate, newChunkCoord);
+                GridManager.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), Scale, Seed, coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), newChunkCoord);
+
+                if (newChunkCoord == Vector2.Zero)
+                {
+                    CurrentChunk = Chunks[i];
+                }
+                i++;
+            }
+        }
     }
 
     private static void Regenerate(Vector2 coord)
@@ -202,9 +222,23 @@ public static class ChunkManager
             Vector2 oldCoord = chunksToReload[i].ChunkCoordinate;
             GridManager.RegenerateChunk(chunksToReload[i], origin, Scale, Seed, origin, coordsToReload[i]);
 
-            Debug.WriteLine($"chunk in position {chunksToReload[i].ChunkCoordinate * chunksToReload[i].ChunkSize} to be regenerated at {origin}");
             UpdateChunkLookup(oldCoord, coordsToReload[i]);
         }
+    }
+
+    public static void Teleport(Vector2 pos, Player player)
+    {
+        int chunkBounds = CurrentChunk.ChunkSize;
+        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
+        Vector2 chunkCoords = new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
+        Vector2 newCenter = chunkCoords * chunkBounds;
+        Vector2 newRelativePos = pos - newCenter;
+
+        RelativePlayerPosition = newRelativePos;
+        Debug.WriteLine($"{RelativePlayerPosition} | {chunkCoords}");
+        RegenerateAll(newCenter, chunkCoords);
+        player.SetNewPos(pos);
+        UpdatePlayer(player);
     }
 
 }

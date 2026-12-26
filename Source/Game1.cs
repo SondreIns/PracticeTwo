@@ -27,7 +27,6 @@ public class Game1 : Game
 
     private Map _testMap;
 
-    private Chunk _chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9;
     private int _r;
     
     public Game1()
@@ -66,17 +65,6 @@ public class Game1 : Game
         GridManager.GenerateRandomMap(256, 256, 0.01f, _r, 0, 0, 0);
         ChunkManager.SetGenInfo(_r, 0.01f);
 
-        // _chunk1 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, Vector2.Zero, Vector2.Zero, Vector2.Zero);
-        // _chunk2 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(-16, -16), new Vector2(-16, -16), new Vector2(-1, -1));
-        // _chunk3 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(0, -16), new Vector2(0, -16), new Vector2(0, -1));
-        // _chunk4 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(16, -16), new Vector2(16, -16), new Vector2(1, -1));
-        // _chunk5 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(-16, 0), new Vector2(-16, 0), new Vector2(-1, 0));
-        // _chunk6 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(16, 0), new Vector2(16, 0), new Vector2(1, 0));
-        // _chunk7 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(-16, 16), new Vector2(-16, 16), new Vector2(-1, 1));
-        // _chunk8 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(0, 16), new Vector2(0, 16), new Vector2(0, 1));
-        // _chunk9 = GridManager.GenerateChunk(Atlas, 16, 0.01f, _r, new Vector2(16, 16), new Vector2(16, 16), new Vector2(1, 1));
-
-        // ChunkManager.Chunks = [_chunk1, _chunk2, _chunk3, _chunk4, _chunk5, _chunk6, _chunk7, _chunk8, _chunk9];
         ChunkManager.GenerateAllChunks(Atlas, 8, 0.01f, _r, Vector2.Zero);
         ChunkManager.UpdateCurrentChunk(ChunkManager.CurrentChunk, _player);
 
