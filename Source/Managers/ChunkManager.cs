@@ -53,7 +53,7 @@ public static class ChunkManager
         if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom right
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X > CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y > CurrentChunk.ChunkCoordinate.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y + 1)];
             RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, -CurrentChunk.Bounds);
         }
         else if (RelativePlayerPosition.X < -CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
@@ -65,33 +65,33 @@ public static class ChunkManager
         else if (RelativePlayerPosition.X < -CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds)
         {
             // Player moved to top left
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X < -CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y < -CurrentChunk.ChunkCoordinate.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y - 1)];
             RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, CurrentChunk.Bounds);
         }
         else if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds)
         {
             // Player moved to top right
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X > CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y < -CurrentChunk.ChunkCoordinate.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y - 1)];
             RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, CurrentChunk.Bounds);
         }
 
         else if (RelativePlayerPosition.X > CurrentChunk.Bounds)
         {
             // Player moved to right
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X > CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y == CurrentChunk.ChunkCoordinate.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y)];
             RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, RelativePlayerPosition.Y);
         }
         else if (RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X == CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y > CurrentChunk.ChunkCoordinate.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X, CurrentChunk.ChunkCoordinate.Y + 1)];
             RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, -CurrentChunk.Bounds);
         }
         else if (RelativePlayerPosition.X < -CurrentChunk.Bounds)
         {
             // Player moved to left
-            newChunk = Chunks.First(c => c.ChunkCoordinate.X < -CurrentChunk.ChunkCoordinate.X && c.ChunkCoordinate.Y == CurrentChunk.ChunkCoordinate.Y);
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, RelativePlayerPosition.Y);
+            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y)];
+            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, RelativePlayerPosition.Y);
         }
         else if (RelativePlayerPosition.Y < -CurrentChunk.Bounds)
         {
