@@ -19,6 +19,8 @@ public static class ChunkManager
     public static Vector2 RelativePlayerPosition { get; private set; }
     public static int Seed { get; private set; }
     public static float Scale { get; private set; }
+    
+    private static bool _generated = false;
 
     public static void UpdateCurrentChunk(Chunk chunk, Player player)
     {
@@ -32,6 +34,31 @@ public static class ChunkManager
         foreach (Chunk chunk in Chunks)
         {
             chunk.Draw(spriteBatch);
+        }
+    }
+
+    public static void GenerateAllChunks(TextureAtlas atlas, int chunkSize, float scale, int seed, Vector2 origin)
+    {
+        if(_generated)
+        {
+            Regenerate(origin);
+        }
+        else
+
+        {
+            int i = 0;
+            for (int x = -1; x <= 1; x++)
+            {
+                for (int y = -1; y <= 1; y++)
+                {
+                    Vector2 relativeOrigin = origin + new Vector2(x, y);
+                    Vector2 relativeaAdjustedOrigin = relativeOrigin * chunkSize;
+                    Chunks[i] = GridManager.GenerateChunk(atlas, chunkSize, scale, seed, relativeaAdjustedOrigin, relativeaAdjustedOrigin, relativeOrigin);
+                    i++;
+                }
+            }
+            CurrentChunk = PosLookup[Vector2.Zero];
+            _generated = true;
         }
     }
 
