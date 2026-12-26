@@ -108,7 +108,7 @@ public static class ChunkManager
         {
             Debug.WriteLine($"MOVED CHUNK FROM {CurrentChunk.ChunkCoordinate} TO  {newChunk.ChunkCoordinate}");
             CurrentChunk = newChunk;
-            Regenerate();
+            Regenerate(newChunk.ChunkCoordinate);
         }
     }
 
@@ -125,7 +125,7 @@ public static class ChunkManager
         PosLookup.Add(newCoord, chunkToUpdate);
     }
 
-    private static void Regenerate()
+    private static void Regenerate(Vector2 coord)
     {
         Vector2[] allChunks = new Vector2[9];
         List<Vector2> coordsToReload = new();
@@ -136,9 +136,21 @@ public static class ChunkManager
         {
             for (int y = -1; y <= 1; y++)
             {
-                allChunks[i] = CurrentChunk.ChunkCoordinate + new Vector2(x, y);
+                allChunks[i] = coord + new Vector2(x, y);
                 i++;
             }
+        }
+
+        foreach(Vector2 pos in allChunks)
+        {
+            bool doesExist = false;
+
+            foreach(Chunk chunk in Chunks)
+            {
+                if(chunk.ChunkCoordinate == pos) doesExist = true;
+            }
+
+            if(!doesExist) coordsToReload.Add(pos);
         }
 
         foreach(Chunk chunk in Chunks)
@@ -153,18 +165,18 @@ public static class ChunkManager
             }
             if(!doesExist)
             {
-                coordsToReload.Add(chunk.ChunkCoordinate);
                 chunksToReload.Add(chunk);
             }
         }
         
         for(i = 0; i < coordsToReload.Count; i++)
         {
-            Vector2 origin = coordsToReload[i] * GameConstants.TILE_SIZE;
+            Vector2 origin = coordsToReload[i] * chunksToReload[i].ChunkSize;
+            Vector2 oldCoord = chunksToReload[i].ChunkCoordinate;
             GridManager.RegenerateChunk(chunksToReload[i], origin, Scale, Seed, origin, coordsToReload[i]);
 
-            UpdateChunkLookup(chunksToReload[i].ChunkCoordinate, coordsToReload[i]);
-            Debug.WriteLine(origin);
+            Debug.WriteLine($"chunk in position {chunksToReload[i].ChunkCoordinate * chunksToReload[i].ChunkSize} to be regenerated at {origin}");
+            UpdateChunkLookup(oldCoord, coordsToReload[i]);
         }
     }
 
