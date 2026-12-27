@@ -153,19 +153,43 @@ public static class ChunkManager
     private static void UpdateChunkLookup(Vector2 oldCoord, Vector2 newCoord)
     {
         Chunk chunkToUpdate = PosLookup[oldCoord];
+        ChunkLookup[chunkToUpdate] = newCoord;
         PosLookup.Remove(oldCoord);
         PosLookup.Add(newCoord, chunkToUpdate);
+    }
+
+    private static void UpdateChunkLookup(Vector2[] oldCoords, Vector2[] newCoords)
+    {
+        Chunk[] chunks = new Chunk[newCoords.Length];
+
+        for (int i = 0; i < oldCoords.Length; i++)
+        {
+            chunks[i] = PosLookup[oldCoords[i]];
+        }
+        for(int i = 0; i < newCoords.Length; i++)
+        {
+            PosLookup.Remove(ChunkLookup[chunks[i]]);
+        }
+        for (int i = 0; i < newCoords.Length; i++)
+        {
+            ChunkLookup[chunks[i]] = newCoords[i];
+            PosLookup.Add(newCoords[i], chunks[i]);
+        }
     }
 
     private static void RegenerateAll(Vector2 coords, Vector2 chunkCoord)
     {
         int i = 0;
+        Vector2[] oldCoords = new Vector2[9];
+        Vector2[] newCoords = new Vector2[9];
+
         for (int x = -1; x <= 1; x++)
         {
             for (int y = -1; y <= 1; y++)
             {
                 Vector2 newChunkCoord = chunkCoord + new Vector2(x, y);
-                UpdateChunkLookup(Chunks[i].ChunkCoordinate, newChunkCoord);
+                oldCoords[i] = Chunks[i].ChunkCoordinate;
+                newCoords[i] = newChunkCoord;
                 GridManager.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), 
                 Scale, Seed, coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), newChunkCoord, NoiseType);
 
@@ -176,6 +200,8 @@ public static class ChunkManager
                 i++;
             }
         }
+
+        UpdateChunkLookup(oldCoords, newCoords);
     }
 
     private static void Regenerate(Vector2 coord, int noiseType)
