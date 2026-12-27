@@ -85,47 +85,47 @@ public static class ChunkManager
         {
             // Player moved to bottom right
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, -CurrentChunk.Bounds);
+            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, -CurrentChunk.Bounds + 1);
             regenerateDir = Vector2.One;
         }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
+        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1 && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom left
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, -CurrentChunk.Bounds);
+            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, -CurrentChunk.Bounds + 1);
         }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds)
+        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1 && RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
         {
             // Player moved to top left
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y - 1)];
             RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, CurrentChunk.Bounds);
         }
-        else if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds)
+        else if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
         {
             // Player moved to top right
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y - 1)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, CurrentChunk.Bounds);
+            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, CurrentChunk.Bounds);
         }
 
         else if (RelativePlayerPosition.X > CurrentChunk.Bounds)
         {
             // Player moved to right
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds, RelativePlayerPosition.Y);
+            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, RelativePlayerPosition.Y);
         }
         else if (RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, -CurrentChunk.Bounds);
+            RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, -CurrentChunk.Bounds + 1);
         }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds)
+        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1)
         {
             // Player moved to left
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y)];
             RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, RelativePlayerPosition.Y);
         }
-        else if (RelativePlayerPosition.Y < -CurrentChunk.Bounds)
+        else if (RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
         {
             // Player moved to top
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X, CurrentChunk.ChunkCoordinate.Y - 1)];
@@ -234,11 +234,10 @@ public static class ChunkManager
         Vector2 newCenter = chunkCoords * chunkBounds;
         Vector2 newRelativePos = pos - newCenter;
 
+        player.SetNewPos(pos);
         RelativePlayerPosition = newRelativePos;
         Debug.WriteLine($"{RelativePlayerPosition} | {chunkCoords}");
         RegenerateAll(newCenter, chunkCoords);
-        player.SetNewPos(pos);
-        UpdatePlayer(player);
     }
 
 }

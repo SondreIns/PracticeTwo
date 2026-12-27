@@ -65,7 +65,7 @@ public class Game1 : Game
         GridManager.GenerateRandomMap(256, 256, 0.01f, _r, 0, 0, 0);
         ChunkManager.SetGenInfo(_r, 0.01f);
 
-        ChunkManager.GenerateAllChunks(Atlas, 8, 0.01f, _r, Vector2.Zero);
+        ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _r, Vector2.Zero);
         ChunkManager.UpdateCurrentChunk(ChunkManager.CurrentChunk, _player);
 
         //_player.SetNewPos(GridManager.GetValidStartPos(256, 256));
