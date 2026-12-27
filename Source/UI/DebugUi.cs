@@ -1,8 +1,10 @@
 using System;
+using System.Diagnostics;
 using ImGuiNET;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Data;
+using PracticeTwo.Graphics;
 using PracticeTwo.Input;
 using PracticeTwo.Managers;
 
@@ -19,12 +21,9 @@ public static class DebugUi
     public static Player Player;
 
     // Map Gen
-    public static int Width = 256;
-    public static int Height = 256;
+    public static int ChunkSize = 64;
     public static float Scale = 0.01f;
     public static int Seed = 1234;
-    public static int OffsetX = 0;
-    public static int OffsetY = 0;
     public static int NoiseType = 0;
     public static string[] NoiseTypes = ["Simplex2", "Simplex2S", "Perlin"];
     public static int PlayerX = 0;
@@ -38,10 +37,10 @@ public static class DebugUi
         }
     }
 
-    public static void Draw(GameTime gameTime)
+    public static void Draw(GameTime gameTime, TextureAtlas atlas)
     {
         DrawOverviewWindow();
-        DrawMapGenUi();
+        DrawMapGenUi(atlas);
         DrawPerformanceWindow(gameTime);
         DrawPlayerDebug();
     }
@@ -53,17 +52,14 @@ public static class DebugUi
         PlayerY = (int)Player.Position.Y / GameConstants.TILE_SIZE;
     }
 
-    private static void DrawMapGenUi()
+    private static void DrawMapGenUi(TextureAtlas atlas)
     {
         if (!MapGenUi) return;
 
         ImGui.Begin("MAP_GENERATOR");
-        ImGui.InputInt("WIDTH", ref Width);
-        ImGui.InputInt("HEIGHT", ref Height);
+        ImGui.InputInt("CHUNK SIZE", ref ChunkSize);
         ImGui.SliderFloat("SCALE", ref Scale, 0.001f, 0.1f);
         ImGui.InputInt("SEED", ref Seed);
-        ImGui.InputInt("OFFSET X", ref OffsetX);
-        ImGui.InputInt("OFFSET Y", ref OffsetY);
 
         if(ImGui.BeginCombo("NOISE TYPE", NoiseTypes[NoiseType]))
         {
@@ -77,7 +73,11 @@ public static class DebugUi
             ImGui.EndCombo();
         }
 
-        if (ImGui.Button("GENERATE")) GridManager.GenerateRandomMap(Width, Height, Scale, Seed, OffsetX, OffsetY, NoiseType);
+        if (ImGui.Button("GENERATE"))
+        {
+            ChunkManager.SetGenInfo(Seed, Scale, NoiseType);
+            ChunkManager.GenerateAllChunks(atlas, ChunkSize, Scale, Seed, NoiseType, Vector2.Zero, Player);
+        }
         ImGui.End();
     }
 

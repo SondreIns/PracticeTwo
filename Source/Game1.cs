@@ -62,10 +62,9 @@ public class Game1 : Game
 
         _r = new Random().Next(0, 10000);
         DebugUi.Seed = _r;
-        GridManager.GenerateRandomMap(256, 256, 0.01f, _r, 0, 0, 0);
-        ChunkManager.SetGenInfo(_r, 0.01f);
+        ChunkManager.SetGenInfo(_r, 0.01f, 0);
 
-        ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _r, Vector2.Zero);
+        ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _r, 0, Vector2.Zero, _player);
         ChunkManager.UpdateCurrentChunk(ChunkManager.CurrentChunk, _player);
 
         //_player.SetNewPos(GridManager.GetValidStartPos(256, 256));
@@ -100,7 +99,7 @@ public class Game1 : Game
         // Debug ui draw
         ImGuiRenderer.BeforeLayout(gameTime);
 
-        DebugUi.Draw(gameTime);
+        DebugUi.Draw(gameTime, Atlas);
 
         // Finish drawing debug ui
         ImGuiRenderer.AfterLayout();
