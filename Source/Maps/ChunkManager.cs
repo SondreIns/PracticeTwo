@@ -72,12 +72,9 @@ public static class ChunkManager
 
         if (CurrentChunk != newChunk)
         {
-            RelativePlayerPosition = (player.Position / GameConstants.TILE_SIZE) - (newChunk.ChunkCoordinate * newChunk.ChunkSize);
+            RelativePlayerPosition = SetRelativePosInNewChunk(newChunk, player.Position);
             CurrentChunk = newChunk;
             Regenerate(newChunk.ChunkCoordinate, NoiseType);
-            Debug.WriteLine($"REGENERATING: {newChunk.ChunkCoordinate} | {newChunk.ChunkCoordinate * CurrentChunk.ChunkSize}");
-            Debug.WriteLine($"{LastPlayerPosition} |||");
-            Debug.WriteLine($"{RelativePlayerPosition} ||||||");
         }
 
         LastPlayerPosition = player.Position / GameConstants.TILE_SIZE;
@@ -90,17 +87,15 @@ public static class ChunkManager
         NoiseType = noiseType;
     }
 
-    public static bool CanMove(Player player)
+    public static bool CanMove(Vector2 pos)
     {
-        //TileType tileType;
-        Vector2 posToCheck = GetNewRelativePos(player.Position);
-        if(posToCheck.X > CurrentChunk.Bounds || posToCheck.X < -CurrentChunk.Bounds + 1
-        || posToCheck.Y > CurrentChunk.Bounds || posToCheck.Y < -CurrentChunk.Bounds + 1)
-        {
-            
-        }
+        Chunk chunkToCheck = GetChunkInMoveDir(pos);
+        Vector2 posToCheck = SetRelativePosInNewChunk(chunkToCheck, pos);
+        Debug.WriteLine($"chunkCoordToCheck: {chunkToCheck.ChunkCoordinate}");
+        Debug.WriteLine($"posToCheck: {posToCheck}");
 
-        return false;
+        if(chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(pos) == TileType.Ocean) return false;
+        return true;
     }
 
     private static Chunk GetChunkInMoveDir(Vector2 pos)
@@ -110,7 +105,6 @@ public static class ChunkManager
             GetNewRelativePos(pos).X > bounds ? 1 : GetNewRelativePos(pos).X < -bounds + 1 ? -1 : 0,
                         GetNewRelativePos(pos).Y > bounds ? 1 : GetNewRelativePos(pos).Y < -bounds + 1 ? -1 : 0
         );
-
         return PosLookup[CurrentChunk.ChunkCoordinate + chunkDir];
     }
 
@@ -219,6 +213,11 @@ public static class ChunkManager
 
             UpdateChunkLookup(oldCoord, coordsToReload[i]);
         }
+    }
+
+    private static Vector2 SetRelativePosInNewChunk(Chunk chunk, Vector2 realPos)
+    {
+        return (realPos) - (chunk.ChunkCoordinate * chunk.ChunkSize);
     }
 
     private static Vector2 GetNewRelativePos(Vector2 pos)

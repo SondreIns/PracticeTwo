@@ -5,6 +5,7 @@ using PracticeTwo.Graphics;
 using PracticeTwo.Data;
 using PracticeTwo.Maps;
 using System;
+using System.Diagnostics;
 
 
 public class Player
@@ -27,6 +28,8 @@ public class Player
         if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
         {
             Vector2 targetPos = _position + InputDirection();
+            //bool debug = ChunkManager.CanMove(_position + InputDirection());
+            //Debug.WriteLine(debug);
                 _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
             ChunkManager.UpdatePlayer(this);

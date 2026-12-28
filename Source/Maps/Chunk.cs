@@ -3,6 +3,7 @@ using PracticeTwo.Graphics;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
+using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -15,6 +16,7 @@ public class Chunk
     public Vector2 ChunkCoordinate { get; private set; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }
+    public Dictionary<Vector2, Tile> LocalTilePositions { get; private set; }
     public int Bounds => ChunkSize / 2;
 
     public Chunk(TextureAtlas atlas, int chunkSize, Dictionary<Tile, Vector2> tiles, Dictionary<Vector2, Tile> tilePositions, Vector2 chunkCoordinate)
@@ -41,24 +43,28 @@ public class Chunk
         ChunkManager.PosLookup.Add(ChunkCoordinate, this);
     }
 
+    public TileType GetTileType(Vector2 pos) => LocalTilePositions[pos].TileType;
+
     public void Generate(float[,] noiseMap, Vector2 origin)
     {
         Dictionary<Tile, Vector2> tiles = new Dictionary<Tile, Vector2>();
         Dictionary<Vector2, Tile> positions = new Dictionary<Vector2, Tile>();
-        int chunkOffSet = ChunkSize / 2;
+        Dictionary<Vector2, Tile> localPositions = new Dictionary<Vector2, Tile>();
 
-        for (int y = 0; y < ChunkSize; y++)
+        for (int y = -Bounds + 1; y <= Bounds; y++)
         {
-            for (int x = 0; x < ChunkSize; x++)
+            for (int x = -Bounds + 1; x <= Bounds; x++)
             {
-                Tile tile = new Tile(_atlas.GetTile("White"), new Vector2(x - chunkOffSet, y - chunkOffSet) + origin, EvaluateHeight(noiseMap[x, y]));
+                Tile tile = new Tile(_atlas.GetTile("White"), new Vector2(x, y) + origin, EvaluateHeight(noiseMap[x + Bounds - 1, y + Bounds - 1]));
                 tiles.Add(tile, tile.Position);
                 positions.Add(tile.Position, tile);
+                localPositions.Add(new Vector2(x, y), tile);
             }
         }
 
         Tiles = tiles;
         TilePositions = positions;
+        LocalTilePositions = localPositions;
     }
 
     public void Regenerate(float[,] noiseMap, Vector2 origin, Vector2 newCoordinate)
@@ -68,13 +74,12 @@ public class Chunk
 
         Dictionary<Tile, Vector2> tiles = new Dictionary<Tile, Vector2>();
         Dictionary<Vector2, Tile> positions = new Dictionary<Vector2, Tile>();
-        int chunkOffSet = ChunkSize / 2;
 
-        for (int y = 0; y < ChunkSize; y++)
+        for (int y = -Bounds + 1; y <= Bounds; y++)
         {
-            for (int x = 0; x < ChunkSize; x++)
+            for (int x = -Bounds + 1; x <= Bounds; x++)
             {
-                previousTiles[i].SetTile(new Vector2(x - chunkOffSet, y - chunkOffSet) + origin, EvaluateHeight(noiseMap[x, y]));
+                previousTiles[i].SetTile(new Vector2(x, y) + origin, EvaluateHeight(noiseMap[x + Bounds - 1, y + Bounds - 1]));
                 
                 tiles.Add(previousTiles[i], new Vector2(x, y));
                 positions.Add(new Vector2(x, y), previousTiles[i]);
