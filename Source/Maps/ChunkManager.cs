@@ -94,7 +94,7 @@ public static class ChunkManager
         Debug.WriteLine($"chunkCoordToCheck: {chunkToCheck.ChunkCoordinate}");
         Debug.WriteLine($"posToCheck: {posToCheck}");
 
-        if(chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(pos) == TileType.Ocean) return false;
+        if(chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(posToCheck) == TileType.Ocean) return false;
         return true;
     }
 
@@ -215,9 +215,9 @@ public static class ChunkManager
         }
     }
 
-    private static Vector2 SetRelativePosInNewChunk(Chunk chunk, Vector2 realPos)
+    private static Vector2 SetRelativePosInNewChunk(Chunk chunk, Vector2 pos)
     {
-        return (realPos) - (chunk.ChunkCoordinate * chunk.ChunkSize);
+        return (pos / GameConstants.TILE_SIZE) - (chunk.ChunkCoordinate * chunk.ChunkSize);
     }
 
     private static Vector2 GetNewRelativePos(Vector2 pos)

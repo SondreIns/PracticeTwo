@@ -28,8 +28,7 @@ public class Player
         if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
         {
             Vector2 targetPos = _position + InputDirection();
-            //bool debug = ChunkManager.CanMove(_position + InputDirection());
-            //Debug.WriteLine(debug);
+            if(!ChunkManager.CanMove(targetPos * GameConstants.TILE_SIZE)) return;
                 _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
             ChunkManager.UpdatePlayer(this);
