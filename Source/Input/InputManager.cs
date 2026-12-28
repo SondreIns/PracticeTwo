@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 
 namespace PracticeTwo.Input;
 
@@ -11,6 +10,4 @@ public static class InputManager
     {
         Keyboard.Update();
     }
-
-    
 }

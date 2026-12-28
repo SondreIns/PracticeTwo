@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using PracticeTwo.Data;
 
 namespace PracticeTwo.Graphics;
 
@@ -35,7 +34,6 @@ public class TextureAtlas
 
     private Dictionary<string, Vector2> SetupRegionMapping()
     {
-        // Regions
         return new Dictionary<string, Vector2>
         {
             {"Black", Vector2.Zero},

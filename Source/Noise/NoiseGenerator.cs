@@ -1,6 +1,3 @@
-using System.Diagnostics;
-using Microsoft.Xna.Framework;
-
 namespace PracticeTwo.Noise;
 
 public static class NoiseGenerator

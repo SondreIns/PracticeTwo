@@ -1,11 +1,8 @@
 using Microsoft.Xna.Framework;
 using PracticeTwo.Graphics;
-using PracticeTwo.Managers;
-using PracticeTwo.Data;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
-using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 

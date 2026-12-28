@@ -3,11 +3,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Data;
 using PracticeTwo.Graphics;
-using ImGuiNET;
 using ImGuiNET.SampleProgram.XNA;
 using PracticeTwo.Maps;
 using PracticeTwo.UI;
-using PracticeTwo.Managers;
 using PracticeTwo.Input;
 using System;
 
@@ -25,9 +23,7 @@ public class Game1 : Game
     private Player _player;
     private Matrix _transform;
 
-    private Map _testMap;
-
-    private int _r;
+    private int _seed;
     
     public Game1()
     {
@@ -57,17 +53,13 @@ public class Game1 : Game
         Atlas = new TextureAtlas(_texture, GameConstants.TILE_SIZE);
         _player = new Player(Atlas.GetTile("DarkRed"));
         DebugUi.SetPlayer(_player);
-        _testMap = new Map(Atlas);
-        GridManager.SetMap(_testMap);
 
-        _r = new Random().Next(0, 10000);
-        DebugUi.Seed = _r;
-        ChunkManager.SetGenInfo(_r, 0.01f, 0);
+        _seed = new Random().Next(0, 10000);
+        DebugUi.Seed = _seed;
+        ChunkManager.SetGenInfo(_seed, 0.01f, 0);
 
-        ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _r, 0, Vector2.Zero, _player);
+        ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _seed, 0, Vector2.Zero, _player);
         ChunkManager.UpdateCurrentChunk(ChunkManager.CurrentChunk, _player);
-
-        //_player.SetNewPos(GridManager.GetValidStartPos(256, 256));
     }
 
     protected override void Update(GameTime gameTime)
@@ -76,7 +68,7 @@ public class Game1 : Game
             Exit();
 
         InputManager.Update(gameTime);
-        DebugUi.Update(gameTime);
+        DebugUi.Update();
         
         _player.Update(gameTime);
         CalculateCamTransform();
@@ -87,13 +79,11 @@ public class Game1 : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
-
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
-        //_testMap.Draw(_spriteBatch);
 
         ChunkManager.Draw(_spriteBatch);
-
         _player.Draw(_spriteBatch);
+        
         _spriteBatch.End();
 
         // Debug ui draw
@@ -103,7 +93,6 @@ public class Game1 : Game
 
         // Finish drawing debug ui
         ImGuiRenderer.AfterLayout();
-
         base.Draw(gameTime);
     }
 

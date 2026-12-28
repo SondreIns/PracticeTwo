@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Graphics;
 using PracticeTwo.Data;
-using PracticeTwo.Managers;
+using PracticeTwo.Maps;
 using System;
 
 
@@ -22,14 +22,11 @@ public class Player
         _position = new Vector2(0, 0);
     }
 
-    public void SetNewPos(Vector2 pos) => _position = pos;
-
     public void Update(GameTime gameTime)
     {
         if(_inputDelayCounter >= _inputDelay && InputDirection() != Vector2.Zero)
         {
             Vector2 targetPos = _position + InputDirection();
-            //if(!GridManager.IsObstacle(targetPos)) 
                 _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
             ChunkManager.UpdatePlayer(this);
@@ -42,6 +39,8 @@ public class Player
     {
         _sprite.Draw(spriteBatch, Position);
     }
+
+    public void SetNewPos(Vector2 pos) => _position = pos;
 
     private Vector2 InputDirection()
     {

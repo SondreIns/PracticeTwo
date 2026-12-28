@@ -1,28 +1,13 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
 using Microsoft.Xna.Framework;
 using PracticeTwo.Graphics;
-using PracticeTwo.Maps;
 using PracticeTwo.Noise;
 
-namespace PracticeTwo.Managers;
+namespace PracticeTwo.Maps;
 
-public static class GridManager
+public static class MapGenerator
 {
-    public static Map CurrentMap { get; private set; }
-    public static Dictionary<Vector2, Tile> AllTiles = new();
-
-    public static bool IsObstacle(Vector2 pos) => AllTiles[pos].TileType == TileType.Ocean || AllTiles[pos].TileType == TileType.Water;
-
-    public static void AddToTiles(Tile tile)
-    {
-        AllTiles.Add(tile.Position, tile);
-    }
-
-    public static void ClearTiles() => AllTiles.Clear();
-
-    public static void SetMap(Map map) => CurrentMap = map;
 
     public static void GenerateRandomMap(TextureAtlas atlas, int chunkSize, float scale, int seed, int noiseType, Player player)
     {
@@ -42,16 +27,5 @@ public static class GridManager
     {
         float[,] noiseMap = NoiseGenerator.GenerateNoiseMap(chunk.ChunkSize, chunk.ChunkSize, scale, seed, (int)offset.X, (int)offset.Y, noiseType);
         chunk.Regenerate(noiseMap, origin, coordinate);
-    }
-
-    public static Vector2 GetValidStartPos(int width, int height)
-    {
-        Vector2 result = new Vector2(width * 0.5f, height * 0.5f);
-        while(IsObstacle(result))
-        {
-            result += new Vector2(16, 16);
-        }
-
-        return result;
     }
 }

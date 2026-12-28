@@ -1,14 +1,11 @@
 using Microsoft.Xna.Framework;
-using PracticeTwo.Maps;
 using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 using Microsoft.Xna.Framework.Graphics;
-using System.Linq;
-using System.Diagnostics;
 using System.Collections.Generic;
 using System;
 
-namespace PracticeTwo.Managers;
+namespace PracticeTwo.Maps;
 
 public static class ChunkManager
 {
@@ -44,6 +41,7 @@ public static class ChunkManager
         PosLookup.Clear();
         ChunkLookup.Clear();
         Chunks = new Chunk[9];
+        
         int i = 0;
         for (int x = -1; x <= 1; x++)
         {
@@ -51,7 +49,7 @@ public static class ChunkManager
             {
                 Vector2 relativeOrigin = origin + new Vector2(x, y);
                 Vector2 relativeaAdjustedOrigin = relativeOrigin * chunkSize;
-                Chunks[i] = GridManager.GenerateChunk(atlas, chunkSize, scale, seed, relativeaAdjustedOrigin, relativeaAdjustedOrigin, relativeOrigin, noiseType);
+                Chunks[i] = MapGenerator.GenerateChunk(atlas, chunkSize, scale, seed, relativeaAdjustedOrigin, relativeaAdjustedOrigin, relativeOrigin, noiseType);
                 i++;
             }
         }
@@ -61,15 +59,9 @@ public static class ChunkManager
         {
             RegenerateAll(Vector2.Zero, Vector2.Zero);
             Teleport(Vector2.Zero, player);
-            Debug.WriteLine("CHUNKM " + noiseType);
         }
         else _generated = true;
 
-    }
-
-    public static void UpdateChunk(Chunk chunk, int id)
-    {
-        Chunks[id] = chunk;
     }
 
     public static void UpdatePlayer(Player player)
@@ -81,16 +73,13 @@ public static class ChunkManager
         else if (position.Y < LastPlayerPosition.Y) RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, RelativePlayerPosition.Y - 1);
 
         LastPlayerPosition = position;
-
         Chunk newChunk = CurrentChunk;
-        Vector2 regenerateDir = Vector2.Zero;
 
         if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
             // Player moved to bottom right
             newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y + 1)];
             RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, -CurrentChunk.Bounds + 1);
-            regenerateDir = Vector2.One;
         }
         else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1 && RelativePlayerPosition.Y > CurrentChunk.Bounds)
         {
@@ -190,7 +179,7 @@ public static class ChunkManager
                 Vector2 newChunkCoord = chunkCoord + new Vector2(x, y);
                 oldCoords[i] = Chunks[i].ChunkCoordinate;
                 newCoords[i] = newChunkCoord;
-                GridManager.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), 
+                MapGenerator.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), 
                 Scale, Seed, coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), newChunkCoord, NoiseType);
 
                 if (newChunkCoord == Vector2.Zero)
@@ -223,7 +212,6 @@ public static class ChunkManager
         foreach (Vector2 pos in allChunks)
         {
             bool doesExist = false;
-
             foreach (Chunk chunk in Chunks)
             {
                 if (chunk.ChunkCoordinate == pos) doesExist = true;
@@ -252,7 +240,7 @@ public static class ChunkManager
         {
             Vector2 origin = coordsToReload[i] * chunksToReload[i].ChunkSize;
             Vector2 oldCoord = chunksToReload[i].ChunkCoordinate;
-            GridManager.RegenerateChunk(chunksToReload[i], origin, Scale, Seed, origin, coordsToReload[i], noiseType);
+            MapGenerator.RegenerateChunk(chunksToReload[i], origin, Scale, Seed, origin, coordsToReload[i], noiseType);
 
             UpdateChunkLookup(oldCoord, coordsToReload[i]);
         }
@@ -268,7 +256,6 @@ public static class ChunkManager
 
         player.SetNewPos(pos);
         RelativePlayerPosition = newRelativePos;
-        Debug.WriteLine($"{RelativePlayerPosition} | {chunkCoords}");
         RegenerateAll(newCenter, chunkCoords);
     }
 

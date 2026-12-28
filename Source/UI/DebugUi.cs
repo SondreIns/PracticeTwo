@@ -1,27 +1,27 @@
 using System;
-using System.Diagnostics;
 using ImGuiNET;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 using PracticeTwo.Input;
-using PracticeTwo.Managers;
+using PracticeTwo.Maps;
 
 
 namespace PracticeTwo.UI;
 
 public static class DebugUi
 {
+    // Debug windows start state
     public static bool Overview = false;
     public static bool MapGenUi = false;
     public static bool Performance = false;
-    public static bool PlayerDebug = true;
+    public static bool PlayerDebug = false;
     
     public static Player Player;
 
     // Map Gen
-    public static int ChunkSize = 64;
+    public static int ChunkSize = 32;
     public static float Scale = 0.01f;
     public static int Seed = 1234;
     public static int NoiseType = 0;
@@ -29,7 +29,7 @@ public static class DebugUi
     public static int PlayerX = 0;
     public static int PlayerY = 0;
 
-    public static void Update(GameTime gameTime)
+    public static void Update()
     {
         if(InputManager.Keyboard.WasKeyJustPressed(Keys.T))
         {
@@ -84,7 +84,7 @@ public static class DebugUi
     private static void DrawPerformanceWindow(GameTime gameTime)
     {
         if (!Performance) return;
-        float fps = (float)Math.Round(1.0f / (float)gameTime.ElapsedGameTime.TotalSeconds, 4);
+        float fps = (float)Math.Round(1.0f / (float)gameTime.ElapsedGameTime.TotalSeconds, 3);
         ImGui.Begin("PERFORMANCE");
         ImGui.Text("FPS: " + fps);
         ImGui.End();
