@@ -41,7 +41,7 @@ public static class ChunkManager
         PosLookup.Clear();
         ChunkLookup.Clear();
         Chunks = new Chunk[9];
-        
+
         int i = 0;
         for (int x = -1; x <= 1; x++)
         {
@@ -182,7 +182,7 @@ public static class ChunkManager
                 MapGenerator.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), 
                 Scale, Seed, coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), newChunkCoord, NoiseType);
 
-                if (newChunkCoord == Vector2.Zero)
+                if (newChunkCoord - chunkCoord == Vector2.Zero)
                 {
                     CurrentChunk = Chunks[i];
                 }
@@ -254,9 +254,10 @@ public static class ChunkManager
         Vector2 newCenter = chunkCoords * chunkBounds;
         Vector2 newRelativePos = pos - newCenter;
 
-        player.SetNewPos(pos);
         RelativePlayerPosition = newRelativePos;
         RegenerateAll(newCenter, chunkCoords);
+        player.SetNewPos(pos);
+        LastPlayerPosition = pos;
     }
 
 }
