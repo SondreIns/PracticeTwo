@@ -4,7 +4,6 @@ using PracticeTwo.Graphics;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System;
-using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -56,7 +55,7 @@ public static class ChunkManager
         }
         CurrentChunk = PosLookup[Vector2.Zero];
 
-        if(_generated)
+        if (_generated)
         {
             RegenerateAll(Vector2.Zero, Vector2.Zero);
             Teleport(Vector2.Zero, player);
@@ -72,7 +71,7 @@ public static class ChunkManager
 
         if (CurrentChunk != newChunk)
         {
-            RelativePlayerPosition = SetRelativePosInNewChunk(newChunk, player.Position);
+            RelativePlayerPosition = GetRelativePosInChunk(newChunk, player.Position);
             CurrentChunk = newChunk;
             Regenerate(newChunk.ChunkCoordinate, NoiseType);
         }
@@ -90,11 +89,9 @@ public static class ChunkManager
     public static bool CanMove(Vector2 pos)
     {
         Chunk chunkToCheck = GetChunkInMoveDir(pos);
-        Vector2 posToCheck = SetRelativePosInNewChunk(chunkToCheck, pos);
-        Debug.WriteLine($"chunkCoordToCheck: {chunkToCheck.ChunkCoordinate}");
-        Debug.WriteLine($"posToCheck: {posToCheck}");
+        Vector2 posToCheck = GetRelativePosInChunk(chunkToCheck, pos);
 
-        if(chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(posToCheck) == TileType.Ocean) return false;
+        if (chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(posToCheck) == TileType.Ocean) return false;
         return true;
     }
 
@@ -103,8 +100,9 @@ public static class ChunkManager
         int bounds = CurrentChunk.Bounds;
         Vector2 chunkDir = new Vector2(
             GetNewRelativePos(pos).X > bounds ? 1 : GetNewRelativePos(pos).X < -bounds + 1 ? -1 : 0,
-                        GetNewRelativePos(pos).Y > bounds ? 1 : GetNewRelativePos(pos).Y < -bounds + 1 ? -1 : 0
+            GetNewRelativePos(pos).Y > bounds ? 1 : GetNewRelativePos(pos).Y < -bounds + 1 ? -1 : 0
         );
+
         return PosLookup[CurrentChunk.ChunkCoordinate + chunkDir];
     }
 
@@ -123,9 +121,6 @@ public static class ChunkManager
         for (int i = 0; i < oldCoords.Length; i++)
         {
             chunks[i] = PosLookup[oldCoords[i]];
-        }
-        for(int i = 0; i < newCoords.Length; i++)
-        {
             PosLookup.Remove(ChunkLookup[chunks[i]]);
         }
         for (int i = 0; i < newCoords.Length; i++)
@@ -148,7 +143,7 @@ public static class ChunkManager
                 Vector2 newChunkCoord = chunkCoord + new Vector2(x, y);
                 oldCoords[i] = Chunks[i].ChunkCoordinate;
                 newCoords[i] = newChunkCoord;
-                MapGenerator.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), 
+                MapGenerator.RegenerateChunk(Chunks[i], coords + (new Vector2(x, y) * CurrentChunk.ChunkSize),
                 Scale, Seed, coords + (new Vector2(x, y) * CurrentChunk.ChunkSize), newChunkCoord, NoiseType);
 
                 if (newChunkCoord - chunkCoord == Vector2.Zero)
@@ -215,7 +210,7 @@ public static class ChunkManager
         }
     }
 
-    private static Vector2 SetRelativePosInNewChunk(Chunk chunk, Vector2 pos)
+    private static Vector2 GetRelativePosInChunk(Chunk chunk, Vector2 pos)
     {
         return (pos / GameConstants.TILE_SIZE) - (chunk.ChunkCoordinate * chunk.ChunkSize);
     }

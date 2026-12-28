@@ -3,7 +3,6 @@ using PracticeTwo.Graphics;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework.Graphics;
 using System.Linq;
-using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -12,7 +11,6 @@ public class Chunk
     private readonly TextureAtlas _atlas;
 
     public int ChunkSize { get; private set; } = 128; 
-    public Vector2 Center;
     public Vector2 ChunkCoordinate { get; private set; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }
@@ -26,7 +24,6 @@ public class Chunk
         TilePositions = tilePositions;
         ChunkCoordinate = chunkCoordinate;
         ChunkSize = chunkSize;
-        Center = new Vector2(ChunkSize * 0.5f, ChunkSize * 0.5f);
 
         ChunkManager.ChunkLookup.Add(this, ChunkCoordinate);
         ChunkManager.PosLookup.Add(ChunkCoordinate, this);
@@ -37,7 +34,6 @@ public class Chunk
         _atlas = atlas;
         ChunkSize = chunkSize;
         ChunkCoordinate = chunkCoordinate;
-        Center = new Vector2(ChunkSize * 0.5f, ChunkSize * 0.5f);
 
         ChunkManager.ChunkLookup.Add(this, ChunkCoordinate);
         ChunkManager.PosLookup.Add(ChunkCoordinate, this);

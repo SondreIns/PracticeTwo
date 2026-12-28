@@ -54,7 +54,7 @@ public class Game1 : Game
         _player = new Player(Atlas.GetTile("DarkRed"));
         DebugUi.SetPlayer(_player);
 
-        _seed = new Random().Next(0, 10000);
+        _seed = new Random().Next(10000, 99999);
         DebugUi.Seed = _seed;
         ChunkManager.SetGenInfo(_seed, 0.01f, 0);
 

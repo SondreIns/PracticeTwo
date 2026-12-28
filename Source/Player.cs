@@ -5,8 +5,8 @@ using PracticeTwo.Graphics;
 using PracticeTwo.Data;
 using PracticeTwo.Maps;
 using System;
-using System.Diagnostics;
 
+namespace PracticeTwo;
 
 public class Player
 {
