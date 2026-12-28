@@ -4,6 +4,7 @@ using PracticeTwo.Graphics;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System;
+using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -66,70 +67,20 @@ public static class ChunkManager
 
     public static void UpdatePlayer(Player player)
     {
-        Vector2 position = player.Position / GameConstants.TILE_SIZE;
-        if (position.X > LastPlayerPosition.X) RelativePlayerPosition = new Vector2(RelativePlayerPosition.X + 1, RelativePlayerPosition.Y);
-        else if (position.X < LastPlayerPosition.X) RelativePlayerPosition = new Vector2(RelativePlayerPosition.X - 1, RelativePlayerPosition.Y);
-        if (position.Y > LastPlayerPosition.Y) RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, RelativePlayerPosition.Y + 1);
-        else if (position.Y < LastPlayerPosition.Y) RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, RelativePlayerPosition.Y - 1);
-
-        LastPlayerPosition = position;
-        Chunk newChunk = CurrentChunk;
-
-        if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y > CurrentChunk.Bounds)
-        {
-            // Player moved to bottom right
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, -CurrentChunk.Bounds + 1);
-        }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1 && RelativePlayerPosition.Y > CurrentChunk.Bounds)
-        {
-            // Player moved to bottom left
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, -CurrentChunk.Bounds + 1);
-        }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1 && RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
-        {
-            // Player moved to top left
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y - 1)];
-            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, CurrentChunk.Bounds);
-        }
-        else if (RelativePlayerPosition.X > CurrentChunk.Bounds && RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
-        {
-            // Player moved to top right
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y - 1)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, CurrentChunk.Bounds);
-        }
-
-        else if (RelativePlayerPosition.X > CurrentChunk.Bounds)
-        {
-            // Player moved to right
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X + 1, CurrentChunk.ChunkCoordinate.Y)];
-            RelativePlayerPosition = new Vector2(-CurrentChunk.Bounds + 1, RelativePlayerPosition.Y);
-        }
-        else if (RelativePlayerPosition.Y > CurrentChunk.Bounds)
-        {
-            // Player moved to bottom
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X, CurrentChunk.ChunkCoordinate.Y + 1)];
-            RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, -CurrentChunk.Bounds + 1);
-        }
-        else if (RelativePlayerPosition.X < -CurrentChunk.Bounds + 1)
-        {
-            // Player moved to left
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X - 1, CurrentChunk.ChunkCoordinate.Y)];
-            RelativePlayerPosition = new Vector2(CurrentChunk.Bounds, RelativePlayerPosition.Y);
-        }
-        else if (RelativePlayerPosition.Y < -CurrentChunk.Bounds + 1)
-        {
-            // Player moved to top
-            newChunk = PosLookup[new Vector2(CurrentChunk.ChunkCoordinate.X, CurrentChunk.ChunkCoordinate.Y - 1)];
-            RelativePlayerPosition = new Vector2(RelativePlayerPosition.X, CurrentChunk.Bounds);
-        }
+        Chunk newChunk = GetChunkInMoveDir(player.Position);
+        RelativePlayerPosition = GetNewRelativePos(player.Position);
 
         if (CurrentChunk != newChunk)
         {
+            RelativePlayerPosition = (player.Position / GameConstants.TILE_SIZE) - (newChunk.ChunkCoordinate * newChunk.ChunkSize);
             CurrentChunk = newChunk;
             Regenerate(newChunk.ChunkCoordinate, NoiseType);
+            Debug.WriteLine($"REGENERATING: {newChunk.ChunkCoordinate} | {newChunk.ChunkCoordinate * CurrentChunk.ChunkSize}");
+            Debug.WriteLine($"{LastPlayerPosition} |||");
+            Debug.WriteLine($"{RelativePlayerPosition} ||||||");
         }
+
+        LastPlayerPosition = player.Position / GameConstants.TILE_SIZE;
     }
 
     public static void SetGenInfo(int seed, float scale, int noiseType)
@@ -137,6 +88,30 @@ public static class ChunkManager
         Seed = seed;
         Scale = scale;
         NoiseType = noiseType;
+    }
+
+    public static bool CanMove(Player player)
+    {
+        //TileType tileType;
+        Vector2 posToCheck = GetNewRelativePos(player.Position);
+        if(posToCheck.X > CurrentChunk.Bounds || posToCheck.X < -CurrentChunk.Bounds + 1
+        || posToCheck.Y > CurrentChunk.Bounds || posToCheck.Y < -CurrentChunk.Bounds + 1)
+        {
+            
+        }
+
+        return false;
+    }
+
+    private static Chunk GetChunkInMoveDir(Vector2 pos)
+    {
+        int bounds = CurrentChunk.Bounds;
+        Vector2 chunkDir = new Vector2(
+            GetNewRelativePos(pos).X > bounds ? 1 : GetNewRelativePos(pos).X < -bounds + 1 ? -1 : 0,
+                        GetNewRelativePos(pos).Y > bounds ? 1 : GetNewRelativePos(pos).Y < -bounds + 1 ? -1 : 0
+        );
+
+        return PosLookup[CurrentChunk.ChunkCoordinate + chunkDir];
     }
 
     private static void UpdateChunkLookup(Vector2 oldCoord, Vector2 newCoord)
@@ -244,6 +219,18 @@ public static class ChunkManager
 
             UpdateChunkLookup(oldCoord, coordsToReload[i]);
         }
+    }
+
+    private static Vector2 GetNewRelativePos(Vector2 pos)
+    {
+        Vector2 position = pos / GameConstants.TILE_SIZE;
+        Vector2 relativePos = RelativePlayerPosition;
+        if (position.X > LastPlayerPosition.X) relativePos = new Vector2(relativePos.X + 1, relativePos.Y);
+        else if (position.X < LastPlayerPosition.X) relativePos = new Vector2(relativePos.X - 1, relativePos.Y);
+        if (position.Y > LastPlayerPosition.Y) relativePos = new Vector2(relativePos.X, relativePos.Y + 1);
+        else if (position.Y < LastPlayerPosition.Y) relativePos = new Vector2(relativePos.X, relativePos.Y - 1);
+
+        return relativePos;
     }
 
     public static void Teleport(Vector2 pos, Player player)
