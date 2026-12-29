@@ -59,12 +59,13 @@ public static class ChunkManager
 
         if (_generated)
         {
-            RegenerateAll(Vector2.Zero, Vector2.Zero);
             Teleport(Vector2.Zero, player);
         }
         else _generated = true;
         
-        player.SetNewPos(GetValidStartPos(Vector2.Zero));
+        player.SetNewPos(Vector2.Zero);
+        LastPlayerPosition = player.Position / GameConstants.TILE_SIZE;
+        RelativePlayerPosition = Vector2.Zero;
 
     }
 
@@ -101,16 +102,35 @@ public static class ChunkManager
 
     public static void Teleport(Vector2 pos, Player player)
     {
-        int chunkBounds = CurrentChunk.ChunkSize;
-        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
-        Vector2 chunkCoords = new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
-        Vector2 newCenter = chunkCoords * chunkBounds;
-        Vector2 newRelativePos = pos - newCenter;
+        Vector2 chunkCoords = GetChunkCoordinate(pos);
+        Vector2 newCenter = GetChunkAtPos(pos);
 
-        RelativePlayerPosition = newRelativePos;
+        RelativePlayerPosition = GetRelativePos(pos);
         RegenerateAll(newCenter, chunkCoords);
         player.SetNewPos(pos);
         LastPlayerPosition = pos;
+    }
+
+    private static LocalPosition GetLocalPosition(Vector2 pos)
+    {
+        return new LocalPosition(GetChunkCoordinate(pos), GetRelativePos(pos));
+    }
+
+    private static Vector2 GetChunkCoordinate(Vector2 pos)
+    {
+        int chunkBounds = CurrentChunk.ChunkSize;
+        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
+        return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
+    }
+
+    private static Vector2 GetChunkAtPos(Vector2 pos)
+    {
+        return GetChunkCoordinate(pos) * CurrentChunk.ChunkSize;
+    }
+
+    private static Vector2 GetRelativePos(Vector2 pos)
+    {
+        return pos - GetChunkAtPos(pos);
     }
 
     private static Chunk GetChunkInMoveDir(Vector2 pos)
@@ -263,7 +283,8 @@ public static class ChunkManager
                 }
             } 
         }
-
+        
+        if(bestFound == CurrentChunk.Bounds - 1) startPos = new Vector2(CurrentChunk.Bounds - 1, CurrentChunk.Bounds - 1);
         return startPos;
     }
 

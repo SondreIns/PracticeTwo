@@ -103,11 +103,11 @@ public class Chunk
         {
             case <= -0.65f:
                 return TileType.Ocean;
-            case <= -0.5f:
-                return TileType.Water;
-            case <= -0.45f:
-                return TileType.Beach;
             case <= 0.3f:
+                return TileType.Water;
+            // case <= -0.45f:
+            //     return TileType.Beach;
+            case <= 0.4f:
                 return TileType.Grass;
             case <= 0.5f:
                 return TileType.TundraGrass;
