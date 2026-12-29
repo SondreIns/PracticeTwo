@@ -54,6 +54,7 @@ public static class ChunkManager
                 i++;
             }
         }
+
         CurrentChunk = PosLookup[Vector2.Zero];
 
         if (_generated)
@@ -62,8 +63,8 @@ public static class ChunkManager
             Teleport(Vector2.Zero, player);
         }
         else _generated = true;
-
-        Debug.WriteLine(GetValidStartPos());
+        
+        player.SetNewPos(GetValidStartPos(Vector2.Zero));
 
     }
 
@@ -244,25 +245,29 @@ public static class ChunkManager
         return relativePos;
     }
 
-    private static Vector2 GetValidStartPos()
+    private static Vector2 GetValidStartPos(Vector2 start)
     {
-        Vector2 startPos = Vector2.Zero;
+        Vector2 startPos = start;
 
-        int bestFound = int.MaxValue;
+        int bestFound = CurrentChunk.Bounds - 1;
 
         for(int x = -1; x <= 1; x++)
         {
             for(int y = -1; y <= 1; y++)
             {
-                startPos = GetClosestStartTile(new Vector2(CurrentChunk.Bounds - 1, CurrentChunk.Bounds - 1), new Vector2(x, y), bestFound);
-                if(GetNumSteps(startPos) < bestFound) bestFound = GetNumSteps(startPos);
+                Vector2 posToCheck = GetClosestStartTile(new Vector2(x, y), bestFound);
+                if(GetNumSteps(posToCheck) < bestFound)
+                {
+                    bestFound = GetNumSteps(posToCheck);
+                    startPos = posToCheck;
+                }
             } 
         }
 
         return startPos;
     }
 
-    private static Vector2 GetClosestStartTile(Vector2 currentBest, Vector2 direction, int limit)
+    private static Vector2 GetClosestStartTile(Vector2 direction, int limit)
     {
         Vector2 posToCheck = Vector2.Zero;
         int x = (int)direction.X;
@@ -270,9 +275,9 @@ public static class ChunkManager
         int i = 0;
 
         bool foundTile = false;
-        while(!foundTile)
+        while (!foundTile)
         {
-            if(CanMove(posToCheck * GameConstants.TILE_SIZE))
+            if (CanMove(posToCheck * GameConstants.TILE_SIZE))
                 foundTile = true;
 
             else
@@ -281,25 +286,31 @@ public static class ChunkManager
                 posToCheck.Y += y;
                 i++;
             }
-
-            if(i >= limit)
-            {
-                return currentBest;
-            }
+            
+            if(i >= limit) return new Vector2(CurrentChunk.Bounds + 1, CurrentChunk.Bounds + 1);
         }
 
         return posToCheck;
     }
-
+    
     private static int GetNumSteps(Vector2 pos)
     {
         int i = 0;
-        int posX = (int)Math.Abs(pos.X);
-        int posY = (int)Math.Abs(pos.Y);
-        while(posX > 0 && posY > 0)
+        int posX = (int)pos.X;
+        int posY = (int)pos.Y;
+        while(posX != 0 && posY != 0)
         {
-            if(posX > 0) posX--;
-            if(posY > 0) posY--;
+            if(posX != 0)
+            {
+                if(posX < 0) posX++;
+                else posX--;
+            }
+            if(posY != 0)
+            {
+                if(posY < 0) posY++;
+                else posY--;
+            }
+
             i++;
         }
         return i;
