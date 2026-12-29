@@ -69,13 +69,18 @@ public static class ChunkManager
     {
         if(PosLookup.ContainsKey(GetChunkCoordinate(pos)))
         {
-            Debug.WriteLine("CONTAINS KEY ENTERED"); 
-            Debug.WriteLine($"POS: {pos} | CHUNKCOORD: {GetChunkCoordinate(pos)}");
+            Debug.WriteLine("CONTAINS KEY ENTERED");
+            Debug.WriteLine($"POS: {GetRelativePos(pos)} | CHUNKCOORD: {GetChunkCoordinate(pos)}");
             TileType type = PosLookup[GetChunkCoordinate(pos)].GetTileType(GetRelativePos(pos));
             return type != TileType.Ocean && type != TileType.Water;
         }
 
         return false;
+    }
+
+    public static void UpdatePlayer(Player player)
+    {
+        CurrentChunk = PosLookup[GetChunkAtPos(player.Position / GameConstants.TILE_SIZE)];
     }
 
     public static void Teleport(Vector2 pos, Player player)
@@ -85,11 +90,13 @@ public static class ChunkManager
 
         RegenerateChunks(newCenter, chunkCoords);
         player.SetNewPos(pos);
+        UpdatePlayer(player);
     }
+
 
     private static Vector2 GetChunkCoordinate(Vector2 pos)
     {
-        int chunkBounds = CurrentChunk.ChunkSize;
+        int chunkBounds = CurrentChunk.ChunkSize - 1;
         Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
         return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
     }
@@ -101,7 +108,9 @@ public static class ChunkManager
 
     private static Vector2 GetRelativePos(Vector2 pos)
     {
-        return pos - GetChunkAtPos(pos);
+        float x = pos.X - GetChunkAtPos(pos).X;
+        float y = pos.Y - GetChunkAtPos(pos).Y;
+        return new Vector2(Math.Clamp(x, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds), Math.Clamp(y, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds));
     }
 
     private static void UpdateChunkLookup(Vector2[] oldCoords, Vector2[] newCoords)

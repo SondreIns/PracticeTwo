@@ -31,6 +31,7 @@ public class Player
             if(!ChunkManager.IsValidTile(targetPos)) return;
                 _position = targetPos;
             _inputDelayCounter = TimeSpan.Zero;
+            ChunkManager.UpdatePlayer(this);
         }
 
         _inputDelayCounter += gameTime.ElapsedGameTime;
