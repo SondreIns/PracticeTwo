@@ -4,6 +4,7 @@ using PracticeTwo.Graphics;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System;
+using System.Diagnostics;
 
 namespace PracticeTwo.Maps;
 
@@ -62,6 +63,8 @@ public static class ChunkManager
         }
         else _generated = true;
 
+        Debug.WriteLine(GetValidStartPos());
+
     }
 
     public static void UpdatePlayer(Player player)
@@ -93,6 +96,20 @@ public static class ChunkManager
 
         if (chunkToCheck.GetTileType(posToCheck) == TileType.Water || chunkToCheck.GetTileType(posToCheck) == TileType.Ocean) return false;
         return true;
+    }
+
+    public static void Teleport(Vector2 pos, Player player)
+    {
+        int chunkBounds = CurrentChunk.ChunkSize;
+        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
+        Vector2 chunkCoords = new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
+        Vector2 newCenter = chunkCoords * chunkBounds;
+        Vector2 newRelativePos = pos - newCenter;
+
+        RelativePlayerPosition = newRelativePos;
+        RegenerateAll(newCenter, chunkCoords);
+        player.SetNewPos(pos);
+        LastPlayerPosition = pos;
     }
 
     private static Chunk GetChunkInMoveDir(Vector2 pos)
@@ -227,18 +244,65 @@ public static class ChunkManager
         return relativePos;
     }
 
-    public static void Teleport(Vector2 pos, Player player)
+    private static Vector2 GetValidStartPos()
     {
-        int chunkBounds = CurrentChunk.ChunkSize;
-        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
-        Vector2 chunkCoords = new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
-        Vector2 newCenter = chunkCoords * chunkBounds;
-        Vector2 newRelativePos = pos - newCenter;
+        Vector2 startPos = Vector2.Zero;
 
-        RelativePlayerPosition = newRelativePos;
-        RegenerateAll(newCenter, chunkCoords);
-        player.SetNewPos(pos);
-        LastPlayerPosition = pos;
+        int bestFound = int.MaxValue;
+
+        for(int x = -1; x <= 1; x++)
+        {
+            for(int y = -1; y <= 1; y++)
+            {
+                startPos = GetClosestStartTile(new Vector2(CurrentChunk.Bounds - 1, CurrentChunk.Bounds - 1), new Vector2(x, y), bestFound);
+                if(GetNumSteps(startPos) < bestFound) bestFound = GetNumSteps(startPos);
+            } 
+        }
+
+        return startPos;
+    }
+
+    private static Vector2 GetClosestStartTile(Vector2 currentBest, Vector2 direction, int limit)
+    {
+        Vector2 posToCheck = Vector2.Zero;
+        int x = (int)direction.X;
+        int y = (int)direction.Y;
+        int i = 0;
+
+        bool foundTile = false;
+        while(!foundTile)
+        {
+            if(CanMove(posToCheck * GameConstants.TILE_SIZE))
+                foundTile = true;
+
+            else
+            {
+                posToCheck.X += x;
+                posToCheck.Y += y;
+                i++;
+            }
+
+            if(i >= limit)
+            {
+                return currentBest;
+            }
+        }
+
+        return posToCheck;
+    }
+
+    private static int GetNumSteps(Vector2 pos)
+    {
+        int i = 0;
+        int posX = (int)Math.Abs(pos.X);
+        int posY = (int)Math.Abs(pos.Y);
+        while(posX > 0 && posY > 0)
+        {
+            if(posX > 0) posX--;
+            if(posY > 0) posY--;
+            i++;
+        }
+        return i;
     }
 
 }
