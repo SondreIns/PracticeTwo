@@ -107,7 +107,7 @@ public static class DebugUi
 
         ImGui.Begin("PLAYER_DEBUG");
         ImGui.Text($"POS: {Player.Position / GameConstants.TILE_SIZE}");
-        // ImGui.Text($"CHUNKPOS: {ChunkManager.RelativePlayerPosition}");
+        ImGui.Text($"CHUNKPOS: {ChunkManager.GetRelativePos(Player.Position / GameConstants.TILE_SIZE)}");
         ImGui.Text($"CHUNKCOORD: {ChunkManager.CurrentChunk.ChunkCoordinate}");
         ImGui.NewLine();
         ImGui.InputInt("X", ref PlayerX);

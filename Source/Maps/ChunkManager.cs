@@ -69,8 +69,6 @@ public static class ChunkManager
     {
         if(PosLookup.ContainsKey(GetChunkCoordinate(pos)))
         {
-            Debug.WriteLine("CONTAINS KEY ENTERED");
-            Debug.WriteLine($"POS: {GetRelativePos(pos)} | CHUNKCOORD: {GetChunkCoordinate(pos)}");
             TileType type = PosLookup[GetChunkCoordinate(pos)].GetTileType(GetRelativePos(pos));
             return type != TileType.Ocean && type != TileType.Water;
         }
@@ -80,7 +78,9 @@ public static class ChunkManager
 
     public static void UpdatePlayer(Player player)
     {
-        CurrentChunk = PosLookup[GetChunkAtPos(player.Position / GameConstants.TILE_SIZE)];
+        Chunk previousChunk = CurrentChunk;
+        CurrentChunk = PosLookup[GetChunkCoordinate(player.Position / GameConstants.TILE_SIZE)];
+        if(CurrentChunk != previousChunk) RegenerateChunks(GetChunkAtPos(player.Position / GameConstants.TILE_SIZE), CurrentChunk.ChunkCoordinate);
     }
 
     public static void Teleport(Vector2 pos, Player player)
@@ -93,12 +93,11 @@ public static class ChunkManager
         UpdatePlayer(player);
     }
 
-
-    private static Vector2 GetChunkCoordinate(Vector2 pos)
+    public static Vector2 GetRelativePos(Vector2 pos)
     {
-        int chunkBounds = CurrentChunk.ChunkSize - 1;
-        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
-        return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
+        float x = pos.X - GetChunkAtPos(pos).X;
+        float y = pos.Y - GetChunkAtPos(pos).Y;
+        return new Vector2(Math.Clamp(x, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds), Math.Clamp(y, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds));
     }
 
     private static Vector2 GetChunkAtPos(Vector2 pos)
@@ -106,11 +105,11 @@ public static class ChunkManager
         return GetChunkCoordinate(pos) * CurrentChunk.ChunkSize;
     }
 
-    private static Vector2 GetRelativePos(Vector2 pos)
+    private static Vector2 GetChunkCoordinate(Vector2 pos)
     {
-        float x = pos.X - GetChunkAtPos(pos).X;
-        float y = pos.Y - GetChunkAtPos(pos).Y;
-        return new Vector2(Math.Clamp(x, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds), Math.Clamp(y, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds));
+        int chunkBounds = CurrentChunk.ChunkSize;
+        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
+        return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
     }
 
     private static void UpdateChunkLookup(Vector2[] oldCoords, Vector2[] newCoords)
