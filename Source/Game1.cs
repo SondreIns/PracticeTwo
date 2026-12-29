@@ -59,7 +59,6 @@ public class Game1 : Game
         ChunkManager.SetGenInfo(_seed, 0.01f, 0);
 
         ChunkManager.GenerateAllChunks(Atlas, 32, 0.01f, _seed, 0, Vector2.Zero, _player);
-        ChunkManager.UpdateCurrentChunk(ChunkManager.CurrentChunk, _player);
     }
 
     protected override void Update(GameTime gameTime)
