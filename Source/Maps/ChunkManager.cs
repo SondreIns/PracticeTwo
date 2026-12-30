@@ -18,8 +18,6 @@ public static class ChunkManager
     public static float Scale { get; private set; }
     public static int NoiseType { get; private set; }
 
-    private static bool _generated = false;
-
     public static void Draw(SpriteBatch spriteBatch)
     {
         foreach (Chunk chunk in Chunks)
@@ -47,15 +45,8 @@ public static class ChunkManager
         }
 
         CurrentChunk = PosLookup[Vector2.Zero];
-
-        if (_generated)
-        {
-            Teleport(Vector2.Zero, player);
-        }
-        else _generated = true;
-        
-        player.SetNewPos(Vector2.Zero);
-
+        LocalPosition startPos = FindValidStartTile();
+        Teleport(GetGlobalPos(startPos.ChunkCoordinate, startPos.TilePos), player);
     }
 
     public static void SetGenInfo(int seed, float scale, int noiseType)
@@ -80,7 +71,12 @@ public static class ChunkManager
     {
         Chunk previousChunk = CurrentChunk;
         CurrentChunk = PosLookup[GetChunkCoordinate(player.Position / GameConstants.TILE_SIZE)];
-        if(CurrentChunk != previousChunk) RegenerateChunks(GetChunkAtPos(player.Position / GameConstants.TILE_SIZE), CurrentChunk.ChunkCoordinate);
+        if(CurrentChunk != previousChunk)
+        {
+            RegenerateChunks(GetChunkAtPos(player.Position / GameConstants.TILE_SIZE), CurrentChunk.ChunkCoordinate);
+            Debug.WriteLine("REGENERATE!");
+            // Why does it happen twice
+        }
     }
 
     public static void Teleport(Vector2 pos, Player player)
@@ -100,6 +96,35 @@ public static class ChunkManager
         return new Vector2(Math.Clamp(x, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds), Math.Clamp(y, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds));
     }
 
+    private static LocalPosition FindValidStartTile()
+    {
+        Vector2 startTile = Vector2.Zero;
+        int currentBest = int.MaxValue;
+        Vector2 bestChunk = Vector2.Zero;
+
+        foreach(Chunk chunk in Chunks)
+        {
+            foreach(Vector2 pos in chunk.LocalTilePositions.Keys)
+            {
+                TileType type = chunk.GetTileType(pos);
+                if (type != TileType.Water && type != TileType.Ocean)
+                {
+                    Vector2 absPos = new Vector2(Math.Abs(pos.X), Math.Abs(pos.Y));
+                    int chunkSteps = (int)Math.Max(Math.Abs(chunk.ChunkCoordinate.X), Math.Abs(chunk.ChunkCoordinate.Y));
+                    int maxSteps = (int)Math.Max(absPos.X + (chunkSteps * chunk.Bounds), absPos.Y + (chunkSteps * chunk.Bounds));
+                    if(maxSteps < currentBest)
+                    {
+                        bestChunk = chunk.ChunkCoordinate;
+                        currentBest = maxSteps;
+                        startTile = pos;
+                    }
+                }
+            }
+        }
+
+        return new LocalPosition(bestChunk, startTile);
+    }
+
     private static Vector2 GetChunkAtPos(Vector2 pos)
     {
         return GetChunkCoordinate(pos) * CurrentChunk.ChunkSize;
@@ -110,6 +135,11 @@ public static class ChunkManager
         int chunkBounds = CurrentChunk.ChunkSize;
         Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
         return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
+    }
+
+    private static Vector2 GetGlobalPos(Vector2 chunkCoordinate, Vector2 localPos)
+    {
+        return chunkCoordinate * CurrentChunk.ChunkSize + localPos;
     }
 
     private static void UpdateChunkLookup(Vector2[] oldCoords, Vector2[] newCoords)
