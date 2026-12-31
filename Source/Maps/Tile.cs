@@ -1,3 +1,4 @@
+using System.Threading;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using PracticeTwo.Data;
@@ -33,6 +34,11 @@ public class Tile
     public void DebugDraw(SpriteBatch spriteBatch)
     {
         _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, Color.Red);
+    }
+
+    public Rectangle GetDrawBounds()
+    {
+        return new Rectangle((int)Position.X, (int)Position.Y, GameConstants.TILE_SIZE, GameConstants.TILE_SIZE);
     }
 
     private void SetColour()
