@@ -10,7 +10,7 @@ public class Chunk
 {
     private readonly TextureAtlas _atlas;
 
-    public int ChunkSize { get; private set; } = 128; 
+    public int ChunkSize { get; private set; } = 32; 
     public Vector2 ChunkCoordinate { get; private set; }
     public Dictionary<Tile, Vector2> Tiles { get; private set; }
     public Dictionary<Vector2, Tile> TilePositions { get; private set; }

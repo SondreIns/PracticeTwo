@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using PracticeTwo.Data;
 using PracticeTwo.Graphics;
 using PracticeTwo.Maps;
 
@@ -16,7 +17,7 @@ public class Block
 
     public Block(Vector2 chunkID, Vector2 position, bool breakable, int hp, Sprite sprite)
     {
-        LocalPosition = new LocalPosition(chunkID, ChunkManager.GetRelativePos(position));
+        LocalPosition = new LocalPosition(chunkID, MapData.GetRelativePos(position));
         GlobalPosition = position;
         Breakable = breakable;
         Health = hp;

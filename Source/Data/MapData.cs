@@ -1,75 +1,35 @@
+using System;
 using System.Diagnostics;
+using Microsoft.Xna.Framework;
 
 namespace PracticeTwo.Data;
 
 public static class MapData
 {
-    public static string[] BasicSquareMap(int x, int y)
+    public static int ChunkSize { get; set; }
+    public static int ChunkBounds => ChunkSize / 2;
+
+    public static Vector2 GetRelativePos(Vector2 pos)
     {
-        string[] result = new string[y];
-        string topWall = string.Empty;
-        string bottomWall = string.Empty;
-
-        for (int i = 0; i < x; i++)
-        {
-            topWall += "1";
-            bottomWall += "1";
-        }
-
-        result[0] = topWall;
-        result[y - 1] = bottomWall;
-
-        for (int i = 1; i < y - 1; i++)
-        {
-            string s = string.Empty;
-            for (int j = 0; j < x; j++)
-            {
-                if (j == 0 || j == x - 1)
-                {
-                    s += "1";
-                }
-                else s += "0";
-            }
-
-            result[i] = s;
-        }
-
-        return result;
+        float x = pos.X - GetChunkAtPos(pos).X;
+        float y = pos.Y - GetChunkAtPos(pos).Y;
+        return new Vector2(Math.Clamp(x, -ChunkBounds + 1, ChunkBounds), Math.Clamp(y, -ChunkBounds + 1, ChunkBounds));
     }
 
-    public static string[] EightByEight()
+    public static Vector2 GetChunkAtPos(Vector2 pos)
     {
-        return [
-          "11111111",
-          "10000001",
-          "10000001",
-          "10000001",
-          "10000001",
-          "10000001",
-          "10000001",
-          "11111111",
-        ];
+        return GetChunkCoordinate(pos) * ChunkSize;
     }
 
-    public static string[] MapOne()
+    public static Vector2 GetChunkCoordinate(Vector2 pos)
     {
-        return [
-          "1111111111111111",  
-          "1000000001000001",  
-          "1000000001000001",  
-          "1000000001000001",  
-          "1000000001000001",  
-          "1000000001110111",  
-          "1000000001000001",  
-          "1000000001000001",  
-          "1000000001000001",  
-          "1000000010000001",  
-          "1000011110000001",  
-          "1000000000000001",  
-          "1000000000000001",  
-          "1000000000000001",  
-          "1000000000000001",  
-          "1111111111111111"  
-        ];
+        Vector2 relativeRaw = new Vector2(pos.X / ChunkSize, pos.Y / ChunkSize);
+        return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
     }
+
+    public static Vector2 GetGlobalPos(Vector2 chunkCoordinate, Vector2 localPos)
+    {
+        return chunkCoordinate * ChunkSize + localPos;
+    }
+
 }

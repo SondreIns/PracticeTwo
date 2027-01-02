@@ -46,7 +46,7 @@ public static class ChunkManager
 
         CurrentChunk = PosLookup[Vector2.Zero];
         LocalPosition startPos = FindValidStartTile();
-        Teleport(GetGlobalPos(startPos.ChunkCoordinate, startPos.TilePos), player);
+        Teleport(MapData.GetGlobalPos(startPos.ChunkCoordinate, startPos.TilePos), player);
     }
 
     public static void SetGenInfo(int seed, float scale, int noiseType)
@@ -58,9 +58,9 @@ public static class ChunkManager
 
     public static bool IsValidTile(Vector2 pos)
     {
-        if(PosLookup.ContainsKey(GetChunkCoordinate(pos)))
+        if(PosLookup.ContainsKey(MapData.GetChunkCoordinate(pos)))
         {
-            TileType type = PosLookup[GetChunkCoordinate(pos)].GetTileType(GetRelativePos(pos));
+            TileType type = PosLookup[MapData.GetChunkCoordinate(pos)].GetTileType(MapData.GetRelativePos(pos));
             return type != TileType.Ocean && type != TileType.Water;
         }
 
@@ -70,10 +70,10 @@ public static class ChunkManager
     public static void UpdatePlayer(Player player)
     {
         Chunk previousChunk = CurrentChunk;
-        CurrentChunk = PosLookup[GetChunkCoordinate(player.Position / GameConstants.TILE_SIZE)];
+        CurrentChunk = PosLookup[MapData.GetChunkCoordinate(player.Position / GameConstants.TILE_SIZE)];
         if(CurrentChunk != previousChunk)
         {
-            RegenerateChunks(GetChunkAtPos(player.Position / GameConstants.TILE_SIZE), CurrentChunk.ChunkCoordinate);
+            RegenerateChunks(MapData.GetChunkAtPos(player.Position / GameConstants.TILE_SIZE), CurrentChunk.ChunkCoordinate);
             Debug.WriteLine("REGENERATE!");
             // Why does it happen twice
         }
@@ -81,22 +81,15 @@ public static class ChunkManager
 
     public static void Teleport(Vector2 pos, Player player)
     {
-        Vector2 chunkCoords = GetChunkCoordinate(pos);
-        Vector2 newCenter = GetChunkAtPos(pos);
+        Vector2 chunkCoords = MapData.GetChunkCoordinate(pos);
+        Vector2 newCenter = MapData.GetChunkAtPos(pos);
 
         RegenerateChunks(newCenter, chunkCoords);
         player.SetNewPos(pos);
         UpdatePlayer(player);
     }
 
-    public static Vector2 GetRelativePos(Vector2 pos)
-    {
-        float x = pos.X - GetChunkAtPos(pos).X;
-        float y = pos.Y - GetChunkAtPos(pos).Y;
-        return new Vector2(Math.Clamp(x, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds), Math.Clamp(y, -CurrentChunk.Bounds + 1, CurrentChunk.Bounds));
-    }
-
-    private static LocalPosition FindValidStartTile()
+    public static LocalPosition FindValidStartTile()
     {
         Vector2 startTile = Vector2.Zero;
         int currentBest = int.MaxValue;
@@ -123,23 +116,6 @@ public static class ChunkManager
         }
 
         return new LocalPosition(bestChunk, startTile);
-    }
-
-    private static Vector2 GetChunkAtPos(Vector2 pos)
-    {
-        return GetChunkCoordinate(pos) * CurrentChunk.ChunkSize;
-    }
-
-    private static Vector2 GetChunkCoordinate(Vector2 pos)
-    {
-        int chunkBounds = CurrentChunk.ChunkSize;
-        Vector2 relativeRaw = new Vector2(pos.X / chunkBounds, pos.Y / chunkBounds);
-        return new Vector2((float)Math.Round(relativeRaw.X), (float)Math.Round(relativeRaw.Y));
-    }
-
-    private static Vector2 GetGlobalPos(Vector2 chunkCoordinate, Vector2 localPos)
-    {
-        return chunkCoordinate * CurrentChunk.ChunkSize + localPos;
     }
 
     private static void UpdateChunkLookup(Vector2[] oldCoords, Vector2[] newCoords)
