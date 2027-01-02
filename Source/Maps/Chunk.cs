@@ -89,11 +89,11 @@ public class Chunk
         ChunkCoordinate = newCoordinate;
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch, Rectangle drawRect)
     {
         foreach(Tile tile in Tiles.Keys)
         {
-            tile.Draw(spriteBatch);
+            tile.Draw(spriteBatch, drawRect);
         }
     }
 

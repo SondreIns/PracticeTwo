@@ -80,7 +80,7 @@ public class Game1 : Game
         GraphicsDevice.Clear(Color.CornflowerBlue);
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: _transform);
 
-        ChunkManager.Draw(_spriteBatch);
+        ChunkManager.Draw(_spriteBatch, GetDrawRect());
         _player.Draw(_spriteBatch);
         
         _spriteBatch.End();
@@ -93,6 +93,13 @@ public class Game1 : Game
         // Finish drawing debug ui
         ImGuiRenderer.AfterLayout();
         base.Draw(gameTime);
+    }
+
+    private Rectangle GetDrawRect()
+    {
+        int topLeftX = (int)_player.Position.X - (int)(_graphics.PreferredBackBufferWidth * 0.5f);
+        int topLeftY = (int)_player.Position.Y - (int)(_graphics.PreferredBackBufferHeight * 0.5f);
+        return new Rectangle(topLeftX, topLeftY, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
     }
 
     private void CalculateCamTransform()

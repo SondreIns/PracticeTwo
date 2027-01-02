@@ -12,6 +12,7 @@ public class Tile
     public Vector2 Position { get; private set; }
     public TileType TileType { get; private set; }
     private Color _colour;
+    private Rectangle _drawBounds;
 
     public Tile(Sprite sprite, Vector2 position, TileType tileType)
     {
@@ -24,11 +25,13 @@ public class Tile
         Position = position;
         TileType = tileType;
         SetColour();
+        _drawBounds = GetDrawBounds();
     }
 
-    public void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch, Rectangle drawRect)
     {
-        _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, _colour);
+        if(drawRect.Intersects(_drawBounds))
+            _sprite.Draw(spriteBatch, Position * GameConstants.TILE_SIZE, _colour);
     }
 
     public void DebugDraw(SpriteBatch spriteBatch)
@@ -38,7 +41,7 @@ public class Tile
 
     public Rectangle GetDrawBounds()
     {
-        return new Rectangle((int)Position.X, (int)Position.Y, GameConstants.TILE_SIZE, GameConstants.TILE_SIZE);
+        return new Rectangle((int)Position.X * GameConstants.TILE_SIZE, (int)Position.Y * GameConstants.TILE_SIZE, GameConstants.TILE_SIZE, GameConstants.TILE_SIZE);
     }
 
     private void SetColour()

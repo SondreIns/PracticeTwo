@@ -18,11 +18,11 @@ public static class ChunkManager
     public static float Scale { get; private set; }
     public static int NoiseType { get; private set; }
 
-    public static void Draw(SpriteBatch spriteBatch)
+    public static void Draw(SpriteBatch spriteBatch, Rectangle drawRect)
     {
         foreach (Chunk chunk in Chunks)
         {
-            chunk.Draw(spriteBatch);
+            chunk.Draw(spriteBatch, drawRect);
         }
     }
 
